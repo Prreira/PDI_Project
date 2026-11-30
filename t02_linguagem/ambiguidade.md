@@ -3,45 +3,45 @@ Frases do Anexo:
 Tipo de Ambiguidade: Sintática;
 Interpretações Possíveis: Podemos interpretar que o bibliotecário viu o aluno através do portátil ou que o aluno estava a usar um portátil e o bibliotecário o viu a usa-lo:;
 Origem da Ambiguidade: A ambiguidade origina-se quando  a expressão "com o portátil" não deixa claro se o portátil está a ser utilizado pelo bibliotecário ou pelo aluno;
-Reformulação: "O bibliotecário usou o portátil para ver o aluno" ou "O bibliotecário viu o aluno com o seu portátil";
+Reformulação: "O bibliotecário usou o portátil para ver o aluno" ou "O bibliotecário viu o aluno que trouxe portátil";
 
-2. «Todos os utilizadores requisitaram um livro.»
+3. «Todos os utilizadores requisitaram um livro.»
 Tipo de Ambiguidade: Semântica;
 Interpretações Possíveis: Podemos interpretar que todos os utilizadores requisitaram exatamente o mesmo livro ou que todos os utilizadores queriam apenas um livro mas de forma quantitativa ou seja só uma unidade de livro;
 Origem da Ambiguidade: A ambiguidade origina-se quando a expressão "um livro" não deixa claro se os utilizadores querem todos o mesmo livro ou se a expressão de refere a um numero quantitativo de livros;
 Reformulação: "Todos os utilizadores requisitaram pelo menos um livro" ou "Todos os utilizadores requisitaram o mesmo livro";
 
-3. «A obra está em reparação.»
+4. «A obra está em reparação.»
 Tipo de Ambiguidade: Lexical;
 Interpretações Possíveis: Podemos interpretar que uma construção ou edifício  está a ser reparada ou que alguma obra literária/artística está a ser restaurada ou reparada;
 Origem da Ambiguidade: A ambiguidade origina-se quando "obra" é uma Polissemia pois não deixa claro se e uma obra ligada ao mundo da construção ou se é uma obra artística ou literária; 
 Reformulação: "A construção está em reparação" ou "O livro está a ser restaurado";
 
-4. «O Pedro disse ao Rui que ele tinha uma multa.»
+5. «O Pedro disse ao Rui que ele tinha uma multa.»
 Tipo de Ambiguidade: Semântica;
 Interpretações Possíveis: Podemos interpretar que o Pedro recebeu uma multa e disse ao Rui ou que O Pedro disse ao Rui que o Rui tinha recebido uma multa;
 Origem da Ambiguidade: A ambiguidade origina-se quando a expressão "ele" não deixa claro se foi o Rui ou o Pedro que recebeu a multa";
 Reformulação: "O Pedro recebeu uma multa e disse ao Rui" ou "O Pedro disse ao Rui que sabia que o Rui tinha uma multa";
 
-5. «Que maravilha, o catálogo está outra vez em baixo!»
+6. «Que maravilha, o catálogo está outra vez em baixo!»
 Tipo de Ambiguidade: Pragmática;
 Interpretações Possíveis: Podemos interpretar que a pessoa usou ironia para mostrar o seu descontentamento com o facto de o catálogo não estar a funcionar ou a pessoa está verdadeiramente contente por o catalogo não estar a funcionar;
 Origem da Ambiguidade: A ambiguidade origina-se quando a expressão "Que maravilha" não deixa claro se a pessoa está contente ou descontente com o funcionamento do catalogo;
 Reformulação: " Estou decepcionado por o catálogo estar novamente em baixo" ou " Ainda bem que o catálogo está novamente em baixo";
 
-6. «Procuro relatórios e teses de 2025.»
+7. «Procuro relatórios e teses de 2025.»
 Tipo de Ambiguidade: Sintática;
 Interpretações Possíveis: Que a pessoa procura relatórios e teses exclusivamente de 2025 ou que está a procura de teses de 2025 e relatórios de qualquer ano inclusive 2025;
 Origem da Ambiguidade: A ambiguidade origina-se quando a expressão "de 2025" não deixa claro se quer que as teses e os relatórios sejam desse ano ou se somente procura teses de 2025;
 Reformulação: "Procuro relatórios de 2025 e teses de 2025" ou " Procuro relatório de qualquer ano e teses de 2025;
 
-7. «Encontrei o título no catálogo.»
+8. «Encontrei o título no catálogo.»
 Tipo de Ambiguidade: Lexical;
 Interpretações Possíveis: Que a pessoa encontrou o titulo de algum livro no catálogo ou que a pessoa encontrou o título do catálogo;
 Origem da Ambiguidade: A ambiguidade origina-se quando "título" é uma Polissemia pois não deixa claro ao que o titulo é referido;
 Reformulação: "Encontrei o titulo do livro no catálogo" ou "Encontrei o titulo do catálogo"
 
-8. «Pode deixar a mochila à entrada?»
+9. «Pode deixar a mochila à entrada?»
 Tipo de Ambiguidade: Pragmática;
 Interpretações Possíveis: A pessoa esta a pedir a alguém se pode deixar a sua mochila na entrada ou a pessoa esta a perguntar se existe alguma autorização que a deixe pousar a mochila na entrada;
 Origem da Ambiguidade: a ambiguidade origina-se quando a frase é na verdade uma pergunta e então não fica claro se é um pedido a alguém ou se a pessoa esta a questionar algum tipo de regra ou protocolo; 

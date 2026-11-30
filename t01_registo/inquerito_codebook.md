@@ -52,4 +52,4 @@
 
 ## 4. Fontes
 
-Troca de Caramulo para Tondela como Conselho - https://pt.wikipedia.org/wiki/Caramulo
+Troca de Caramulo para Tondela como Concelho - https://pt.wikipedia.org/wiki/Caramulo

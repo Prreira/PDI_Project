@@ -37,9 +37,9 @@ Reformulação: "Procuro relatórios de 2025 e teses de 2025" ou " Procuro relat
 
 7. «Encontrei o título no catálogo.»
 Tipo de Ambiguidade: Lexical;
-Interpretações Possíveis: Que a pessoa encontrou o titulo de algum livro no catálogo ou que a pessoa usou o catálogo para encontrar exatamente o titulo que procurava;
-Origem da Ambiguidade: 
-Reformulação:
+Interpretações Possíveis: Que a pessoa encontrou o titulo de algum livro no catálogo ou que a pessoa encontrou o título do catálogo;
+Origem da Ambiguidade: A ambiguidade origina-se quando "título" é uma Polissemia pois não deixa claro ao que o titulo é referido;
+Reformulação: "Encontrei o titulo do livro no catálogo" ou "Encontrei o titulo do catálogo"
 
 8. «Pode deixar a mochila à entrada?»
 Tipo de Ambiguidade: Pragmática;

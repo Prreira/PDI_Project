@@ -3,109 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Formulário de requisição de documentos do BiblioPI, com os dados do utilizador, o documento pedido e o consentimento RGPD.">
-  <title>Requisição | BiblioPI</title>
+  <meta name="description" content="Formulário de requisição do BiblioPI.">
+  <title>BiblioPI – Requisição</title>
 </head>
 <body>
   <header>
-    <p><a href="#conteudo">Saltar para o conteúdo principal</a></p>
-    <p><a href="index.html"><strong>BiblioPI</strong></a> — repositório digital de Cultura Pop</p>
-    <nav aria-label="Navegação principal">
-      <ul>
-        <li><a href="index.html">Início</a></li>
-        <li><a href="catalogo.html">Catálogo</a></li>
-        <li><a href="pesquisa.html">Pesquisa</a></li>
-        <li><a href="requisicao.html" aria-current="page">Requisição</a></li>
-      </ul>
+    <nav>
+      <a href="index.html">Início</a> |
+      <a href="catalogo.html">Catálogo</a> |
+      <a href="pesquisa.html">Pesquisa</a> |
+      <a href="requisicao.html">Requisição</a>
     </nav>
   </header>
-
-  <main id="conteudo">
-    <h1>Pedido de requisição</h1>
-    <p>Preencha o formulário para pedir um documento do BiblioPI. Os campos marcados como obrigatórios têm de ser preenchidos para enviar o pedido.</p>
-
-    <section aria-labelledby="titulo-regras">
-      <h2 id="titulo-regras">Antes de requisitar</h2>
-      <!-- PREENCHER: resumir aqui as regras de empréstimo definidas na T2 (n.º de documentos e prazos por perfil) -->
-      <p>[PREENCHER: regras de empréstimo por perfil de utilizador, iguais às do regras.xml da T2.]</p>
-      <p>O identificador do documento aparece no <a href="catalogo.html">catálogo</a> e em cada página de detalhe.</p>
-    </section>
-
-    <section aria-labelledby="titulo-pedido">
-      <h2 id="titulo-pedido">Formulário de requisição</h2>
-      <form action="/submeter" method="post">
-        <fieldset>
-          <legend>Dados do utilizador</legend>
-          <p>
-            <label for="nome">Nome completo (obrigatório)</label>
-            <input type="text" id="nome" name="nome" autocomplete="name" maxlength="100" required>
-          </p>
-          <p>
-            <label for="email">Email (obrigatório)</label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
-          </p>
-          <p>
-            <label for="numero">N.º de utilizador (obrigatório)</label>
-            <input type="text" id="numero" name="numero_utilizador" pattern="U[0-9]{6}" title="Letra U maiúscula seguida de 6 algarismos, por exemplo U123456." aria-describedby="ajuda-numero" required>
-          </p>
-          <p id="ajuda-numero">O n.º de utilizador tem a letra U seguida de 6 algarismos (por exemplo U123456) e está no cartão da biblioteca.</p>
-          <p>
-            <!-- PREENCHER: confirmar que os perfis são os mesmos das regras de empréstimo da T2 -->
-            <label for="perfil">Perfil de utilizador (obrigatório)</label>
-            <select id="perfil" name="perfil" required>
-              <option value="">Escolha o seu perfil</option>
-              <option value="estudante">Estudante</option>
-              <option value="docente">Docente ou investigador</option>
-              <option value="funcionario">Funcionário</option>
-              <option value="externo">Utilizador externo</option>
-            </select>
-          </p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Documento</legend>
-          <p>
-            <label for="documento">Identificador do documento (obrigatório)</label>
-            <input type="text" id="documento" name="documento" pattern="DOC-[0-9]{4}" title="DOC- seguido de 4 algarismos, por exemplo DOC-0001." aria-describedby="ajuda-documento" required>
-          </p>
-          <p id="ajuda-documento">Use o identificador que aparece no catálogo, por exemplo DOC-0001.</p>
-          <p>
-            <label for="data">Data de levantamento pretendida (obrigatório)</label>
-            <input type="date" id="data" name="data_levantamento" min="2026-12-01" required>
-          </p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Observações</legend>
-          <p>
-            <label for="observacoes">Observações (opcional, até 500 caracteres)</label>
-            <textarea id="observacoes" name="observacoes" rows="4" cols="50" maxlength="500"></textarea>
-          </p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Proteção de dados</legend>
-          <p>
-            <input type="checkbox" id="consentimento" name="consentimento" value="sim" required>
-            <label for="consentimento">Autorizo o tratamento dos meus dados pessoais (nome, email e n.º de utilizador) apenas para gerir este pedido de requisição, nos termos do Regulamento Geral sobre a Proteção de Dados (RGPD). (obrigatório)</label>
-          </p>
-        </fieldset>
-
+  <main>
+    <h1>Requisição</h1>
+    <form action="/submeter" method="post">
+      <fieldset>
+        <legend>Dados da requisição</legend>
         <p>
-          <button type="submit">Enviar pedido</button>
-          <button type="reset">Limpar formulário</button>
+          <label for="numero">N.º de utilizador</label>
+          <input type="text" id="numero" name="numero" pattern="U[0-9]{6}" title="U seguido de 6 algarismos, ex.: U123456" required>
         </p>
-      </form>
-    </section>
+        <p>
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required>
+        </p>
+        <p>
+          <label for="perfil">Perfil</label>
+          <select id="perfil" name="perfil" required>
+            <option value="">Escolha</option>
+            <option value="estudante">Estudante</option>
+            <option value="docente">Docente</option>
+          </select>
+        </p>
+        <p>
+          <label for="data">Data de levantamento</label>
+          <input type="date" id="data" name="data" min="2026-12-01" required>
+        </p>
+        <p>
+          <label for="obs">Observações</label>
+          <textarea id="obs" name="obs" maxlength="500"></textarea>
+        </p>
+        <p>
+          <input type="checkbox" id="rgpd" name="rgpd" required>
+          <label for="rgpd">Aceito o tratamento dos meus dados (RGPD)</label>
+        </p>
+      </fieldset>
+      <button type="submit">Enviar</button>
+    </form>
   </main>
-
   <footer>
-    <p>BiblioPI — trabalho prático de Processamento de Informação, Licenciatura em Engenharia Informática, ISPGAYA, ano letivo 2026/2027.</p>
-    <!-- PREENCHER: número do grupo e e-mail de contacto -->
-    <address>
-      Grupo [PREENCHER: n.º do grupo] · ISPGAYA, Vila Nova de Gaia<br>
-      Contacto: <a href="mailto:grupo@exemplo.pt">grupo@exemplo.pt</a>
-    </address>
+    <address>Grupo 2 – ISPGAYA, Vila Nova de Gaia</address>
   </footer>
 </body>
 </html>

@@ -3,109 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pesquisar documentos sobre Cultura Pop no BiblioPI por título, autor, assunto ou identificador, com filtros por tipo, ano e língua.">
-  <title>Pesquisa | BiblioPI</title>
+  <meta name="description" content="Pesquisa de documentos do BiblioPI.">
+  <title>BiblioPI – Pesquisa</title>
 </head>
 <body>
   <header>
-    <p><a href="#conteudo">Saltar para o conteúdo principal</a></p>
-    <p><a href="index.html"><strong>BiblioPI</strong></a> — repositório digital de Cultura Pop</p>
-    <nav aria-label="Navegação principal">
-      <ul>
-        <li><a href="index.html">Início</a></li>
-        <li><a href="catalogo.html">Catálogo</a></li>
-        <li><a href="pesquisa.html" aria-current="page">Pesquisa</a></li>
-        <li><a href="requisicao.html">Requisição</a></li>
-      </ul>
+    <nav>
+      <a href="index.html">Início</a> |
+      <a href="catalogo.html">Catálogo</a> |
+      <a href="pesquisa.html">Pesquisa</a> |
+      <a href="requisicao.html">Requisição</a>
     </nav>
   </header>
-
-  <main id="conteudo">
-    <h1>Pesquisar no catálogo</h1>
-    <p>Escreva os termos que procura e, se quiser, limite os resultados por tipo de documento, ano e língua.</p>
-
-    <section aria-labelledby="titulo-formulario">
-      <h2 id="titulo-formulario">Pesquisa</h2>
-      <form action="/pesquisar" method="get" role="search">
-        <p>
-          <label for="termos">Termos de pesquisa</label>
-          <input type="search" id="termos" name="q" maxlength="200">
-        </p>
-        <p>
-          <label for="campo">Pesquisar em</label>
-          <select id="campo" name="campo">
-            <option value="todos">Todos os campos</option>
-            <option value="titulo">Título</option>
-            <option value="autor">Autor</option>
-            <option value="assunto">Assunto ou palavras-chave</option>
-            <option value="isbn_doi">ISBN ou DOI</option>
-            <option value="id">Identificador BiblioPI (DOC-0001…)</option>
-          </select>
-        </p>
-        <fieldset>
-          <legend>Filtros</legend>
-          <!-- PREENCHER: confirmar que os tipos abaixo são os tipos usados no catálogo (T5/T6) -->
-          <p>
-            <label for="tipo">Tipo de documento</label>
-            <select id="tipo" name="tipo">
-              <option value="">Todos os tipos</option>
-              <option value="livro">Livro</option>
-              <option value="artigo">Artigo científico</option>
-              <option value="tese">Tese ou dissertação</option>
-              <option value="relatorio">Relatório</option>
-              <option value="dataset">Conjunto de dados</option>
-              <option value="multimedia">Recurso multimédia</option>
-              <option value="periodico">Jornal ou revista</option>
-            </select>
-          </p>
-          <p>
-            <label for="ano_de">Publicado a partir de (ano)</label>
-            <input type="number" id="ano_de" name="ano_de" min="1900" max="2026" step="1">
-          </p>
-          <p>
-            <label for="ano_ate">Publicado até (ano)</label>
-            <input type="number" id="ano_ate" name="ano_ate" min="1900" max="2026" step="1">
-          </p>
-          <p>
-            <label for="lingua">Língua</label>
-            <select id="lingua" name="lingua">
-              <option value="">Todas as línguas</option>
-              <option value="pt">Português</option>
-              <option value="en">Inglês</option>
-              <option value="outra">Outra</option>
-            </select>
-          </p>
-        </fieldset>
-        <p>
-          <label for="ordem">Ordenar resultados por</label>
-          <select id="ordem" name="ordem">
-            <option value="relevancia">Relevância</option>
-            <option value="recentes">Mais recentes primeiro</option>
-            <option value="titulo">Título (A–Z)</option>
-          </select>
-        </p>
-        <p><button type="submit">Pesquisar</button></p>
-      </form>
-    </section>
-
-    <section aria-labelledby="titulo-dicas">
-      <h2 id="titulo-dicas">Dicas de pesquisa</h2>
-      <ul>
-        <li>Se souber o identificador do documento (por exemplo DOC-0001), escolha «Identificador BiblioPI» para o encontrar diretamente.</li>
-        <li>Para procurar um livro ou um artigo concreto, o ISBN ou o DOI dão um resultado único.</li>
-        <li>Se não tiver um título em mente, use os filtros por tipo, ano e língua, ou percorra o <a href="catalogo.html">catálogo completo</a>.</li>
-      </ul>
-      <p>Os resultados são devolvidos pelo servidor do BiblioPI; este portal é estático e contém apenas o formulário de pesquisa.</p>
-    </section>
+  <main>
+    <h1>Pesquisa</h1>
+    <form action="/pesquisar" method="get">
+      <label for="q">Pesquisar</label>
+      <input type="search" id="q" name="q">
+      <button type="submit">Pesquisar</button>
+    </form>
   </main>
-
   <footer>
-    <p>BiblioPI — trabalho prático de Processamento de Informação, Licenciatura em Engenharia Informática, ISPGAYA, ano letivo 2026/2027.</p>
-    <!-- PREENCHER: número do grupo e e-mail de contacto -->
-    <address>
-      Grupo [PREENCHER: n.º do grupo] · ISPGAYA, Vila Nova de Gaia<br>
-      Contacto: <a href="mailto:grupo@exemplo.pt">grupo@exemplo.pt</a>
-    </address>
+    <address>Grupo 2 – ISPGAYA, Vila Nova de Gaia</address>
   </footer>
 </body>
 </html>

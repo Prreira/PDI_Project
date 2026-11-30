@@ -81,8 +81,8 @@ Todos os ficheiros de texto estão em UTF-8. As capturas de cada validação est
 
 | Artefacto | Ferramenta | Passos | Evidência |
 |---|---|---|---|
-| `t01_registo/inquerito_dados.csv` | Excel ou LibreOffice Calc | Importar com Dados → Texto/CSV, origem 65001: Unicode (UTF-8) e delimitador ponto e vírgula. Confirmar 36 linhas, 46 colunas e acentos corretos. | `t01_csv.png` |
-| `t01_registo/analise_inquerito.xlsx` | Excel ou LibreOffice Calc | Abrir as folhas `limpeza` e `estatisticas` e ativar Fórmulas → Mostrar Fórmulas (Ctrl + `). Confirmar que não há valores escritos à mão nem macros. | `t01_formulas.png` |
+| `t01_registo/inquerito_dados.csv` | VS Code com a extensão CodeSnap | Abrir o ficheiro no VS Code e confirmar na barra de estado a codificação UTF-8. Captar o conteúdo com o CodeSnap e confirmar a linha de cabeçalho, o separador `;`, as 36 linhas (R01–R36) e os acentos corretos (ex.: «Póvoa de Varzim»). | `t01_csv.png` |
+| `t01_registo/analise_inquerito.xlsx` | Excel | Abrir a folha `estatisticas` e ativar Fórmulas → Mostrar Fórmulas (Ctrl + `). A captura mostra o início da folha (idade e localidades), onde todos os valores são fórmulas. Confirmar que o ficheiro é .xlsx, sem macros. | `t01_formulas.png` |
 | `t02_linguagem/regras.xml` | VS Code com a extensão XML (Red Hat) ou validador XML em linha | Abrir o ficheiro e confirmar que não há erros de bem-formação. | `t02_regras_xml.png` |
 | `t02_linguagem/regras.json` | jsonschemavalidator.net | Colar o JSON à direita, com o esquema `{}` à esquerda, e confirmar que não há erros de sintaxe. | `t02_regras_json.png` |
 | `t03_conceitos/*.jpg` | Visualizador de imagens | Mapa mental: tema central, pelo menos 6 ramos e no máximo 4 níveis. Mapa concetual: pelo menos 15 proposições conceito–ligação–conceito. | – |

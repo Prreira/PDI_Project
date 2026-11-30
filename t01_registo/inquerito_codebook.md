@@ -1,7 +1,7 @@
 ## 1. Dicionário de dados
 
 - Célula vazia = sem resposta
-- `NA` = não aplicável
+- `NA` = não aplicável, devido a ter respondido "Nunca" na P10, saltando de P11 a P16
 
 | Variável | Descrição | Tipo | Domínio | Codificação |
 |---|---|---|---|---|
@@ -49,3 +49,7 @@
 | R16 | `livros_12m` | «4 » | Número com espaço no fim | Remover o espaço | 4 |
 | R23 | `horas_semana` | «1.5» | Ponto decimal em vez de vírgula | Converter para vírgula decimal | 1,5 |
 | R01 | `imp_acessib` | (vazio) | Valor em falta: pergunta opcional não respondida | Manter vazio e excluir só dos cálculos desta variável | (vazio) |
+
+## 4. Fontes
+
+Troca de Caramulo para Tondela como Conselho - https://pt.wikipedia.org/wiki/Caramulo

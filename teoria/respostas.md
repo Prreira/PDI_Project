@@ -1,43 +1,55 @@
 >P1: Distinga dados, informação e conhecimento. Descreva o percurso de um documento no BiblioPI ao longo dos processos de registo, codificação, armazenamento e recuperação, indicando um risco por processo.
 
-Dados são elementos brutos e isolados sem qualquer tipo de contexto.
-Informação é o resultado do processamento e interpretação dos dados, dando significado e utilidade aos mesmos.
-Conhecimento é quando aplicamos a informação para tomar uma decisão().
+Dados são elementos brutos e isolados, sem qualquer tipo de contexto, que sozinhos não nos dizem nada. Informação é o resultado do processamento e interpretação desses dados, dando-lhes significado e utilidade. Conhecimento é a capacidade de relacionar a informação com regras e modelos para tomar uma decisão.
 
-O documento no BiblioPI, passa pelo registo onde fazemos a recolha e introdução dos dados, com o objetivo de obter os dados com a melhor fidelidade possível, com isto também corremos o risco de cometer erros de digitação, falta de valores, subjetividade e a lentidão de estar a inserir os dados. O próximo passo é a codificação, que é a fase que fazemos a transformação para o formato padronizado que permitem o processamento e a interpretação, com o objetivo de garantir que todo é compreendido tanto pelas pessoas como pelas máquinas, corremos o risco de falhas de padronização o que causa perda de dados. Depois temos o armazenamento que é quando conservamos a informação para uso futuro, com o objetivo de garantir toda a acessibilidade da informação, temos é o risco de perdas de dados devido a problemas de hardware, ou ransomware. Por último temos a recuperação que é quando acedemos e obtemos a informação armazenada, com o objetivo de disponibilizar os dados corretos quando necessários, temos o risco de dificuldade na recuperação da informação devido ao excesso de registos ou a perda de acessibilidade a longo prazo caso se tornem obsoletos.
+Consideremos a tese DOC-0011, *A Tradução de Banda Desenhada em Portugal*, entregue ao BiblioPI:
 
+1. Registo – o bibliotecário recolhe título, autora, data, instituição, grau e orientadora, procurando a máxima fidelidade. Risco: erros de digitação ou omissões, que comprometem todo o ciclo seguinte.
+2. Codificação – os dados passam a formatos normalizados: UTF-8, identificador DOC-0011, língua pt-PT, tipo tese e CDU 741.5. Risco: usar ou interpretar a codificação errada, gerando mojibake no título ("Tradução" → "TraduÃ§Ã£o").
+3. Armazenamento – o PDF e os metadados são guardados para uso futuro, com o hash SHA-256 do ficheiro. Risco: perda ou corrupção por falha de hardware ou ransomware. O hash deteta a corrupção, mas não a evita.
+4. Recuperação – um utilizador pesquisa no portal e obtém a tese quando precisa. Risco: resultados irrelevantes ou em falta (quem pesquisa "BD" ou "quadradinhos" não encontra a tese catalogada como "banda desenhada").
 
 >P2: Compare linguagem natural e linguagens estruturadas em cinco dimensões (regras, ambiguidade, expressividade, interpretabilidade por máquina, validação). Em que situações do BiblioPI deve ser preferida cada uma?
 
-A linguagem natural é a forma que os seres humanos utilizam para comunicar, tendo regras implícitas, variáveis e em constante evolução, é bastante ambígua a todos os níveis desde lexical, semântico, sintático até pragmático, devido a variações dialeticass e culturais, também muito expressiva, conseguindo transmitir emoções e ironia, para ser interpretada por máquinas, tem de ser processada por sistemas de Processamento de Linguagem Natural(PLN), que mantêm erros residuais de interpretação, sendo a sua validação bastante complicada devido à sua subjetividade.
-A linguagem estruturada segue regras rigorosas, tanto sintáticas como semânticas, a ambiguidade é muito baixa ou nula, devido ao seu desenho estrutural desde o início, também é altamente expressiva, mas apenas dentro do seu domínio formal, sendo limitada fora dele, é facilmente interpretada porque foi feita exatamente para isso,ficando assim muito fácil de validar com recurso a esquemas, tipos de dados, validadores e compiladores.
+A linguagem natural é a língua que usamos no dia a dia para comunicar. As linguagens estruturadas (XML, XSD, JSON, HTML) funcionam como um formulário, cada informação tem o seu lugar e regras exatas de escrita, para que um computador a consiga ler.
 
-No BiblioPI, é preferível usar linguagem natural para requisitos não técnicos (respostas.md, README.md), por outro lado, a linguagem estruturada deve ser utilizada na persistência de dados, na troca de informação entre sistemas e na validação automática (regras.xml, regras.json, index.html).
+A tabela compara-as nas cinco dimensões:
 
+| Dimensão | Linguagem natural | Linguagens estruturadas |
+|---|---|---|
+| Regras | Implícitas, variáveis e em constante evolução | Explícitas, formais e estáveis |
+| Ambiguidade | Lexical, sintática, semântica e pragmática, agravada por variações dialetais e culturais | Minimizada ou eliminada por construção |
+| Expressividade | Muito expressiva, transmite emoção e ironia | Expressiva apenas dentro do seu domínio formal |
+| Interpretabilidade por máquina | Exige Processamento de Linguagem Natural (PLN) e mantém erros residuais | Parsing determinístico |
+| Validação | Difícil e subjetiva | Esquemas, tipos de dados, validadores e compiladores |
+
+No BiblioPI, é preferível utilizar a linguagem natural quando o texto se destina a pessoas, conversas entre bibliotecários, resumos dos documentos e textos do catálogo online. Por outro lado, quando é preciso guardar dados, trocar informação entre sistemas ou validá-la automaticamente, temos de utilizar a linguagem estruturada, como no `catalogo.xml` e no `catalogo.json`.
 
 >P3: Defina os quatro tipos de ambiguidade com um exemplo original de cada. Explique a desambiguação do sentido das palavras (WSD) por contexto local e por recursos como o WordNet.
 
-Lexical: Quando uma palavra pode ter vários significados, Polissemia ou Homonímia."O funcionário guardou a nova manga" (guardou um volume de banda desenhada japonesa, uma peça de vestuário ou a fruta manga).
-Sintática: Quando a estrutura gramatical de uma frase permite múltiplas interpretações."O leitor viu o autor com óculos" (o leitor usou os óculos para ver o autor ou o leitor viu o autor que usava óculos).
-Semântica: Quando o significado global ou a referência mudam, frequentemente devido a quantificadores ou pronomes."Todos os sócios da biblioteca requisitaram um livro do Stephen King" (um único livro foi requisitado por todos os sócios ou cada sócio requisitou um livro diferente).
-Pragmática: Quando a interpretação correta depende do contexto prático."Já olhaste para a secção de devoluções de jogos retro?" (pergunta literal para saber se a pessoa já observou aquela secção, ou um pedido indireto/crítica a sugerir que a secção está desarrumada).
+Há ambiguidade quando uma expressão admite mais do que uma interpretação legítima, e existem quatro tipos:
 
-A Desambiguação do Sentido da Palavra (WSD), é o processo de identificar, entre os vários significados possíveis de uma palavra, aquele a que ela corresponde, tendo em conta o contexto em que a palavra aparece.
-Utilizando o Contexto Local, temos de olhar para as palavras próximas àquela que queremos identificar o significado. Utilizando o WordNet, recorremos a um recurso linguístico que organiza palavras de acordo com os seus significados e relações semânticas, como se fosse um dicionário estruturado para computadores.
+- Lexical: uma palavra tem vários significados, por polissemia (sentidos relacionados) ou homonímia (sem relação). "Deixei a capa na biblioteca." – capa de um livro ou capa do traje académico.
+- Sintática: a frase admite mais do que uma estrutura gramatical. "O resumo do artigo que foi corrigido já está no repositório." – foi corrigido o resumo ou o artigo?
+- Semântica: a estrutura é clara, mas a referência ou o significado global mudam, devido a quantificadores ou pronomes. "O orientador entregou ao aluno a tese dele." – a tese é do aluno ou do orientador?
+- Pragmática: a intenção do falante difere da leitura literal. "Ainda tem o livro do mês passado?", dito pela bibliotecária, pode ser uma pergunta, um lembrete de atraso ou um pedido de devolução.
 
+A Desambiguação do Sentido das Palavras (WSD) é o processo de identificar, entre os vários significados possíveis de uma palavra, aquele ao qual ela corresponde, tendo em conta o contexto em que a palavra aparece. Pelo contexto local, analisam-se as palavras próximas da palavra ambígua e escolhe-se o sentido que costuma aparecer com elas. O WordNet é uma base lexical que agrupa as palavras em synsets (conjuntos de sinónimos), um por sentido, cada um com definição e relações a outros sentidos, como hiperónimos. Para desambiguar, compara-se cada sentido com as palavras do contexto e escolhe-se o que tem mais em comum.
 
 >P4: Compare mapa mental, mapa concetual e ontologia (finalidade, estrutura, rigor, público). Explique o papel do RDF, da OWL, do Dublin Core e do Schema.org.
 
-Mapa Mental: Tem como finalidade a criatividade e a memorização, apresentando uma estrutura radial e livre, como o seu público são os estudantes e as equipas de trabalho, o seu nível de rigor é baixo-médio.
-Mapa Conceptual: Tem como finalidade compreender as relações lógicas, tendo uma estrutura proposicional com ligações explícitas e rotuladas, como se direciona para o ensino e a análise, apresenta um rigor médio.
-Ontologia: Destina-se à representação formal do conhecimento para máquinas interpertarem, estrutura-se em classes, propriedades e axiomas, como o seu público abrange a Inteligência Artificial, a Web Semântica e a interoperabilidade, o seu nível de rigor é alto, baseado em lógica.
+O mapa mental, o mapa concetual e a ontologia organizam conceitos com objetivos e graus de formalidade diferentes:
 
-RDF: É o modelo base da Web Semântica, que descreve recursos web através de triplos sujeito-predicado-objeto.
-OWL: É uma linguagem para ontologias ricas sobre RDF, onde temos diferentes perfis de expressividade e decidibilidade, que permitem restrições avançadas de cardinalidade e propriedades complexas.
-Dublin Core: É um conjunto de metadados descritivos, que são amplamente adotados para padronizar a descrição de documentos em bibliotecas digitais e repositórios, como o BiblioPI (incluindo elementos como title, creator, date, subject, etc).
-Schema.org: É um vocabulário colaborativo utilizado para inserir marcações semânticas em páginas web, fazendo com que os motores de pesquisa interpretem o conteúdo com maior precisão e gerem melhores resultados (Product, Person, Event, Article).
+- Mapa mental: serve para gerar e memorizar ideias, por isso parte de um tema central e abre-se em ramos com palavras-chave, sem regras fixas. Essa liberdade dá-lhe pouco rigor, mas torna-o prático para estudantes e equipas, como no nosso mapa do BiblioPI.
+- Mapa concetual: serve para perceber como os conceitos se relacionam, por isso cada ligação leva um verbo que forma uma frase verificável, como "Utilizador requisita Documento". Estas frases dão-lhe rigor médio, adequado ao ensino e à análise.
+- Ontologia: descreve um domínio para que um programa o interprete e tire conclusões, com classes (Livro, Tese), indivíduos (DOC-0001), propriedades e regras lógicas, como "um documento não pode ser livro e tese ao mesmo tempo". Por assentar em lógica, tem rigor alto, o que a torna útil para a IA e a troca de dados entre sistemas.
 
+Quanto às tecnologias:
 
+- RDF: é a base da Web Semântica e descreve a informação em triplos sujeito–predicado–objeto, como DOC-0001 dc:creator "António Dias de Deus".
+- OWL: acrescenta ao RDF as regras de uma ontologia, como quantos valores uma propriedade pode ter ou que classes não se sobrepõem.
+- Dublin Core: é um conjunto de campos simples para descrever documentos (title, creator, date, subject), que usámos no catalogo.xml.
+- Schema.org: é um vocabulário que marca páginas web para os motores de pesquisa perceberem o conteúdo, como nas páginas dos livros do portal, marcadas como Book.
 
 >P5: Explique os três tipos de metadados e as três funções das marcas (estrutura, forma, semântica). Distinga marcação estruturada de marcação não estruturada.
 
@@ -51,8 +63,6 @@ Semântica: Dar significado aos dados, especificando o contexto e o papel de ele
 
 Marcação não estruturada: É simples e fácil para o humano utilizar, falhando na parte de garantir a interpretação uniforme por máquinas, usando formatos como Markdown ou o RTF.
 Marcação estruturada: Tem regras formais rigorosas que permitem a validação e robustez no tratamento automático, incluindo linguagens como SGML, XML ou HTML.
-
-
 
 >P6: Explique ASCII, ISO-8859-1, Unicode e UTF-8. Porque ocorre o mojibake e como se previne em HTML, XML e JSON?
 
@@ -116,3 +126,8 @@ Já a classificação não supervisionada ( clustering ) , é uma outra variáve
 ----------FALTA AS EXPRESSOES REGULARES----------
 
 No enviesamento semântico nos sistemas de classificação acontece quando não e neutra a semântica aprendida. Em alguns modelos como LLM e embeddings recolhem estereótipos ( religião, etário), ou seja para tratar de alguma situação são necessárias mitigações que inclua a inspeção de dados, constraints, dados de treino curados.
+
+
+### Fontes Externas
+
+>P3 - Gonçalo Oliveira, H., & Gomes, P. (2011). Onto.PT: Construção automática de uma ontologia lexical para o português. In A. R. Luís (Coord.), *Estudos de linguística* (Vol. 1, pp. 161–180). Imprensa da Universidade de Coimbra.

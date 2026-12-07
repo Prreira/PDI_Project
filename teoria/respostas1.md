@@ -1,36 +1,3 @@
->P5: Explique os três tipos de metadados e as três funções das marcas (estrutura, forma, semântica). Distinga marcação estruturada de marcação não estruturada.
-
-Metadados são «dados sobre dados» que permitem descrever, identificar, gerir e recuperar documentos:
-
-- **Descritivos:** o «cartão de visita» do recurso – título, autor, resumo, palavras-chave, datas; permitem encontrar um documento sem abrir o texto integral (no BiblioPI, `dc:title` e `dc:creator`).
-- **Estruturais:** explicam a organização interna e a relação entre componentes, como os capítulos de uma tese ligados à obra ou as faixas de um recurso áudio.
-- **Administrativos:** apoiam a gestão do ficheiro – direitos de autor, licença, formato, tamanho, software de criação e política de retenção (no BiblioPI, os elementos do namespace `adm`).
-
-As marcas inseridas no texto têm três funções:
-
-- **Estrutura:** organizar o texto em secções lógicas, como títulos e capítulos (`h1`, `h2`);
-- **Forma:** controlar o aspeto visual, com formatações como negrito ou itálico;
-- **Semântica:** dar significado ao conteúdo, indicando o papel de elementos como autor, data ou local (`<dc:creator>`, `<time>`).
-
-A marcação não estruturada (Markdown, RTF) é simples e fácil de usar por pessoas, mas não garante interpretação uniforme por máquinas. A marcação estruturada (SGML, XML, HTML) tem regras formais rigorosas que permitem validação e robustez no tratamento automático. No BiblioPI, o README.md usa marcação não estruturada, pensada para leitura humana, enquanto o catalogo.xml usa marcação estruturada, validada pelo catalogo.xsd.
-
-
->P6: Explique ASCII, ISO-8859-1, Unicode e UTF-8. Porque ocorre o mojibake e como se previne em HTML, XML e JSON?
-
-- **ASCII:** 128 caracteres em 7 bits – letras inglesas, dígitos e pontuação; não suporta acentos nem outros alfabetos.
-- **ISO-8859-1 (Latin-1):** extensão a 8 bits para línguas da Europa Ocidental, com «é», «ç» e «ã», mas sem grego, cirílico ou árabe.
-- **Unicode:** padrão universal com mais de 140 000 caracteres; atribui a cada um um *code point* (U+00E7 para «ç»), definindo a identidade do carácter, não os bytes.
-- **UTF-8:** forma de armazenamento do Unicode com 1 a 4 bytes por carácter; os primeiros 128 coincidem com o ASCII e é o padrão da Web.
-
-O mojibake surge quando um texto é gravado numa codificação e lido noutra; a mistura de ISO-8859-1 com UTF-8 é a causa clássica. Em UTF-8, «ç» ocupa dois bytes, C3 A7 (Yergeau, 2003); lidos como ISO-8859-1, cada byte vira um carácter e «coração» aparece como «coraÃ§Ã£o». No BiblioPI, o risco típico é importar um CSV antigo em Latin-1 como se fosse UTF-8, estragando nomes de autores.
-
-Previne-se declarando a codificação de ponta a ponta e gravando os ficheiros nessa codificação:
-
-- **HTML:** `<meta charset="UTF-8">` no `head` e `Content-Type: text/html; charset=utf-8` no servidor;
-- **XML:** `<?xml version="1.0" encoding="UTF-8"?>` na primeira linha;
-- **JSON:** o RFC 8259 exige UTF-8 no JSON trocado entre sistemas; nas APIs usa-se `Content-Type: application/json; charset=utf-8` e, se necessário, escapes como `\u00E7` (Bray, 2017).
-
-
 >P7: Distinga XML bem formado de XML válido. Porque supera o XSD a DTD? Para que servem os namespaces? Indique três critérios para escolher entre XML e JSON.
 
 Um XML bem formado cumpre as regras sintáticas da linguagem: um único elemento raiz, tags bem aninhadas e fechadas, atributos entre aspas e caracteres especiais escapados (`&lt;`, `&amp;`). Um XML válido é bem formado e, além disso, respeita um esquema (DTD ou, preferencialmente, XSD) que define os elementos permitidos, os tipos de dados, a cardinalidade e as restrições. No BiblioPI, `<dc:date>2025-13-40</dc:date>` é bem formado, mas inválido se o catalogo.xsd exigir `xs:date`.

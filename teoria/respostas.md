@@ -53,27 +53,36 @@ Quanto às tecnologias:
 
 >P5: Explique os três tipos de metadados e as três funções das marcas (estrutura, forma, semântica). Distinga marcação estruturada de marcação não estruturada.
 
-Metadados descritivos: São como o "cartão de visita" do recurso, que permitem identificar a partir de elementos como título, autor, resumo, palavras-chave e datas, em catálogos bibliográficos permitindo encontrar documentos sem aceder ao texto integral.
-Metadados estruturais: Explicam a organização interna e a relação entre os componentes.
-Metadados administrativos: É a gestão do ficheiro, onde temos direitos de autor, licenças, formato, tamanho, etc.
+Metadados são dados que descrevem um documentos, que permitem descrever, identificar, gerir e recuperar documentos:
 
-Estrutura: Texto organizado em secções lógicas, tais como títulos e capítulos.
-Forma: Controla o aspeto visual da exibição do texto, com a aplicação de formatações como negrito ou itálico.
-Semântica: Dar significado aos dados, especificando o contexto e o papel de elementos como o autor, a data e o local.
+- Descritivos: permitem identificar o documento pelo título, autor, resumo, palavras-chave, datas, permitindo assim encontrar o documento sem abrir o texto integral em catálogos bibliograficos.
+- Estruturais: explicam a organização interna e a relação entre componentes, como os capítulos de uma tese ligados à obra ou as faixas de um recurso áudio.
+- Administrativos: é a gestão do ficheiro, onde encontramos os direitos de autor, licença, formato, tamanho, software de criação e política de retenção (no BiblioPI, os elementos do namespace `adm`).
 
-Marcação não estruturada: É simples e fácil para o humano utilizar, falhando na parte de garantir a interpretação uniforme por máquinas, usando formatos como Markdown ou o RTF.
-Marcação estruturada: Tem regras formais rigorosas que permitem a validação e robustez no tratamento automático, incluindo linguagens como SGML, XML ou HTML.
+As marcas inseridas no texto têm três funções:
+
+- Estrutura: organizar o texto em diferentes partes lógicas, como títulos e capítulos (`h1`, `h2`);
+- Forma: controlar o aspeto visual da exibição do texto, com formatações como negrito ou itálico;
+- Semântica: dar significado ao conteúdo, para o programa reconhcer os elementos como autor, data ou local (`<dc:creator>`, `<time>`).
+
+A marcação não estruturada, como o Markdown ou o RTF, tem poucas regras e serve para facilitar a escrita, por isso uma máquina nem sempre a interpreta da mesma forma. A estruturada, como o XML ou o HTML, segue regras formais que permitem validar o documento e processá-lo automaticamente. No BiblioPI, o README.md usa marcação não estruturada, pensada para leitura humana, enquanto o catalogo.xml usa marcação estruturada, validada pelo catalogo.xsd.
 
 >P6: Explique ASCII, ISO-8859-1, Unicode e UTF-8. Porque ocorre o mojibake e como se previne em HTML, XML e JSON?
 
-ASCII: É um padrão de 7 bits que representa 128 caracteres, entre letras inglesas maiúsculas e minúsculas, dígitos e pontuação, não suportando acentos, nem outros alfabetos.
-ISO-8859-1: É a extensão a 8 bits para línguas europeias ocidentais, adicionando acentos e "ç".
-Unicode: É um padrão universal que cobre praticamente todas as línguas, símbolos matemáticos, musicais e emojis, com mais de 140 000 caracteres.
-UTF-8: É uma forma de armazenamento de Unicode com um comprimento variável (1 a 4 bytes por carácter), sendo compatível com ASCII, é o padrão usado atualmente na Web e em grande parte dos sistemas modernos.
+O ASCII, o ISO-8859-1, o Unicode e o UTF-8 definem como os caracteres se tornam números que o computador guarda:
 
-Mojibake acontece quando existem caracteres corrompidos e ilegíveis num ficheiro que inicialmente é guardado numa codificação com esses caracteres e depois é interpretado ou lido noutra codificação (guardado como UTF-8 e lido em ISO-8859-1).
+- ASCII: 7 bits para 128 caracteres, tendo apenas letras inglesas, dígitos e pontuação, não suportando acentos nem outros alfabetos.
+- ISO-8859-1: estende o ASCII a 8 bits, conseguindo assim garantir cobertura para línguas da Europa Ocidental, com "é", "ç" e "ã", mas sem grego, cirílico ou árabe.
+- Unicode: junta quase todas as línguas e símbolos numa só tabela, com mais de 140 000 caracteres, dando um code point a cada um.
+- UTF-8: forma de armazenamento do Unicode com 1 a 4 bytes por carácter, sendo que os primeiros 128 coincidem com o ASCII e é o padrão da Web.
 
-Para prevenir o mojibake, temos de garantir que cada formato declara o encoding que está a usar. Para HTML, definimos a metatag (<meta charset="UTF-8">) no cabeçalho, para XML, temos de especificar na declaração inicial (<?xml version="1.0" encoding="UTF-8"?>), e em JSON, o formato assume nativamente o UTF-8, tendo de garantir que os ficheiros associados estão configurados com o mesmo encoding.
+Mojibake acontece quando um texto é guardado numa codificação e lido noutra. Os bytes estão certos, mas são lidos com a tabela errada e aparecem caracteres trocados, tornando o ficheiro ilegivel. 
+
+Para o evitar, os ficheiros são gravados em UTF-8 e a codificação é declarada em todo o percurso:
+
+- HTML: com `<meta charset="UTF-8">` no início do `<head>`.
+- XML: com `encoding="UTF-8"` na declaração da primeira linha.
+- JSON: como não tem declaração interna, grava-se em UTF-8 e indica-se `charset=utf-8` no cabeçalho HTTP `Content-Type`.
 
 
 >P7: Distinga XML bem formado de XML válido. Porque supera o XSD a DTD? Para que servem os namespaces? Indique três critérios para escolher entre XML e JSON.

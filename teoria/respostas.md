@@ -139,4 +139,4 @@ No enviesamento semântico nos sistemas de classificação acontece quando não 
 
 ### Fontes Externas
 
->P3 - Gonçalo Oliveira, H., & Gomes, P. (2011). Onto.PT: Construção automática de uma ontologia lexical para o português. In A. R. Luís (Coord.), *Estudos de linguística* (Vol. 1, pp. 161–180). Imprensa da Universidade de Coimbra.
+>P3 - Gonçalo Oliveira, H., & Gomes, P. (2011). Onto.PT: Construção automática de uma ontologia lexical para o português. In A. R. Luís (Coord.), *Estudos de linguística* (Vol. 1, pp. 161–180). Imprensa da Universidade de Coimbra. https://dl.uc.pt/rest/bitstreams/11299425/retrieve

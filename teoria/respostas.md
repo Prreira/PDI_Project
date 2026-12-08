@@ -108,37 +108,43 @@ A RLE (run-length encoding) substitui cada sequência de símbolos iguais por um
 
 >P9: Descreva a hierarquia de memória e explique porque o RAID não substitui o backup. Compare os modelos de base de dados relacional, documental, chave-valor e em grafo.
 
-A hierarquia de memória é organizada em camadas e baseia-se no compromisso custo/capacidade/velocidade, em que os meios mais rápidos tornam-se mais caros por gigabyte e oferecem menor capacidade. No topo da hierarquia encontram-se os registos de processadores e caches, depois surge a memória RAM, abaixo temos os dispositivos secundários (SSD, NVMe, HDD), e na base temos os arquivos terciários.
+A hierarquia de memória organiza o armazenamento em camadas, por causa do compromisso entre custo, capacidade e velocidade: quanto mais rápido, mais caro por gigabyte e menor a capacidade. No topo estão os registos do processador e as caches, depois a RAM, a seguir o armazenamento secundário (SSD, NVMe e HDD) e na base o terciário, como a fita.
 
-RAID é a combinação de discos para criar redundância e/ou melhorar o desempenho, conseguindo proteger contra a falha física de um disco, o que não substitui o backup, devido a não conseguir proteger contra o apagamento acidental ou ransomware.
+O RAID junta vários discos para que a falha de um não pare o sistema. O RAID aplica cada alteração a todos os discos no mesmo instante, dando redundância, mas também quer dizer que, se alguém apagar o `catalogo.xml` por engano ou um ransomware, o erro fica em todos os discos. O backup é uma cópia separada e com datas, que permite voltar a uma versão anterior.
 
-Relacional: Organiza os dados em tabelas (relações), linhas (tuplos), colunas (atributos) e chaves (primárias/estrangeiras), utilizando a linguagem SQL, sendo o modelo dominante em sistemas transacionais exigentes (Bancos, ERP, Hospitalares).
-Documental: Armazena a informação em documentos (JSON/BSON), sendo organizados em coleções (MongoDB, CouchDB), adequando-se à variedade de conteúdos e de APIs orientadas a documentos.
-Chave-valor: Armazena a informação em pares chave-valor, dando acesso ultrarrápido (Redis, DynamoDB), sendo a escolha ideal para sistemas de caches, gestão de sessões e contadores.
-Em grafo: Baseia-se em nós e arestas com propriedades (Neo4j, Amazon Neptune), destacando-se na gestão de relações complexas, onde se torna ideal para ser usada em redes sociais, deteção de fraudes e knowledge graphs.
-
+- Relacional: organiza-se em tabelas ligadas por chaves primárias e estrangeiras e consultadas com SQL, sendo dominante em sistemas transacionais.
+- Documental: armazena a informação em documentos JSON/BSON em coleções, com esquema flexível, servindo o catálogo, cujos metadados variam por tipo de documento.
+- Chave-valor: armazena a informação em pares chave-valor de acesso ultrarrápido, servindo sessões e cache de pesquisas.
+- Em grafo: baseia-se em nós e arestas com propriedades, servindo as relações entre documentos, autores e assuntos.
 
 >P10: Compare os modelos de recuperação booleano, vetorial e probabilístico. Explique o índice invertido, a recuperação semântica, o RAG e os riscos de privacidade nos registos de pesquisa e nos índices.
 
-O modelo de recuperação booleana usa operadores lógicos (AND, OR, NOT) para fazer pesquisas específicas, porém tem algumas restrições, por não conseguir ordenar os resultados por relevância, já o modelo vetorial apresenta documentos e consultas como vetores num espaço de termos, recorrendo à similaridade do cosseno para permitir correspondência parcial e ordenação (ranking), e o modelo probabilístico calcula a probabilidade de um documento ser relevante para a consulta, utilizando bases teóricas como o BM25.
+Os três modelos de recuperação diferem na forma como escolhem e ordenam os resultados:
 
-Para prevenir que se verifique todo o conjunto, full scan, usa-se o índice invertido que mapeia cada termo para a lista de documentos em que ocorre, sendo desta forma a estrutura central dos motores de pesquisa. A recuperação semântica vai além pois capta o significado e a intenção das palavras-chave. O RAG, Retrieval-Augmented Generation, usa a combinação da recuperação de informação com grandes modelos de linguagem, recuperando passagens relevantes e dando contexto ao LLM, evitando assim alucinações e ancorando as respostas fonte.
+- Booleano: cada documento é um conjunto de termos e a consulta combina-os com AND, OR e NOT. Um documento ou cumpre a condição ou não, por isso a resposta é exata, mas todos os resultados valem o mesmo e não tem ordem de relevância.
+- Vetorial: representa documentos e consultas como vetores e mede a semelhança pelo cosseno, aceitando correspondências parciais e ordena os resultados.
+- Probabilístico: estima a probabilidade de cada documento ser relevante para a consulta, como no BM25, e ordena por essa probabilidade.
 
-De forma a combater a falta de privacidade, os registos de pesquisa (logs), revelam intenções sensíveis dos utilizadores. As normas indicadas pelo RGPD e as regras de minimização aplicam-se da mesma forma aos índices e às cópias derivadas, dando origem a um erro grave de compliance ao apagar o documento-fonte e esquecer de remover os dados do índice.
+O índice invertido evita percorrer todos os documentos em cada pesquisa, guardando para cada termo, a lista dos documentos onde aparece. A recuperação semântica procura o significado da consulta e não só as palavras. O RAG (Retrieval-Augmented Generation) junta a recuperação a um modelo de linguagem, recuperando passagens relevantes e dá-as como contexto ao LLM, o que reduz as alucinações e permite indicar as fontes.
 
+Os registos de pesquisa mostram o que cada utilizador procura e podem revelar interesses sensíveis. O RGPD também se aplica aos índices, quando um documento ou um utilizador é apagado, os seus dados têm de sair também do índice.
 
 >P11: Distinga classificação supervisionada de não supervisionada, e taxonomia, folksonomia e vocabulário controlado. Explique o papel das expressões regulares na extração e validação de informação e analise, componente a componente, três dos pattern usados no trabalho. Comente o enviesamento semântico nos sistemas de classificação.
 
-A diferença entre a classificação supervisionada e não supervisionada é que a classificação supervisionada trabalha com um conjunto de dados já rotulados pois ela é uma Machine Learning que é um algoritmo que mapeia as características dos dados de cada um dos rótulos, o pipeline por si só abrange features, validação, previsão e treino em novos dados. 
-Já a classificação não supervisionada ( clustering ) , é uma outra variável de Machine Learning que tem como função encontrar estruturas ocultas nos dados criando grupos ou clusters com os itens semelhantes.	Em um contexto digital as taxonomias são estruturas hierárquicas fixas que organizam e classificam a informação, já as folksonomias são categorias criadas por utilizadores de um sistema de forma livre. o vocabulário controlado define e restringe termos de forma a tentar evitar possíveis redundâncias e sinônimos.
+A classificação supervisionada, o algoritmo aprende com exemplos ja rotulados e depois classifica os dados novos, ja na classificação não supervisionada, não ha rótulos, o algoritmo juntas em grupos de itens semelhantes. Taxonomia é uma hierarquia de categorias fixas, o folksonomia são etiquetas livres que os utilizadores criaram, e o vocabulário controlado fixa termos permitidos para evitar sinónimos.
 
-----------FALTA AS EXPRESSOES REGULARES----------
+Expressões regulares descrevem o formato de um texto e servem para extrair informação, para ser valido, o valor tem de seguir o padrão, como nos `xs:pattern` do XSD e nos `pattern` do JSON Schema, onde usámos os mesmos padrões. Na extração, encontram num texto todas as partes que seguem o padrão.
 
-No enviesamento semântico nos sistemas de classificação acontece quando não e neutra a semântica aprendida. Em alguns modelos como LLM e embeddings recolhem estereótipos ( religião, etário), ou seja para tratar de alguma situação são necessárias mitigações que inclua a inspeção de dados, constraints, dados de treino curados.
+- `DOC-\d{4}`: o texto fixo «DOC-» e `\d{4}`, exatamente quatro dígitos (DOC-0011).
+- `\d{3}(\.\d{1,3})?`: três dígitos e um grupo opcional (`?`) com um ponto (`\.`, escapado porque «.» sozinho aceita qualquer carácter) e um a três dígitos (741.5).
+- `10\.\d{4,9}/[A-Za-z0-9._-]+`: «10.», quatro a nove dígitos, uma barra e um ou mais (`+`) caracteres da lista entre parênteses retos, ou seja, letras, dígitos, ponto, sublinhado ou hífen (10.1111/jcc4.12013).
 
+O enviesamento semântico acontece quando a semântica aprendida não é neutra. Modelos de LLM e embeddings recolhem estereótipos dos dados de treino, podendo os discriminar ou classificar. Mitiga-se com auditoria dos modelos, dados tratados e supervisão humana.
 
 ### Fontes Externas
 
 >P3 - Gonçalo Oliveira, H., & Gomes, P. (2011). Onto.PT: Construção automática de uma ontologia lexical para o português. In A. R. Luís (Coord.), *Estudos de linguística* (Vol. 1, pp. 161–180). Imprensa da Universidade de Coimbra. https://dl.uc.pt/rest/bitstreams/11299425/retrieve
 
 >P8 - Fiergolla, S., & Wolf, P. (2021). *Improving run length encoding by preprocessing*. arXiv. https://arxiv.org/abs/2101.05329
+
+>P11 - Calibre. (s.d.). *Referência rápida para a sintaxe de expressões regulares*. Em *Manual do utilizador do calibre*. https://manual.calibre-ebook.com/pt/regexp_quick_reference.html

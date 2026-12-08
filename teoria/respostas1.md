@@ -1,27 +1,3 @@
->P7: Distinga XML bem formado de XML válido. Porque supera o XSD a DTD? Para que servem os namespaces? Indique três critérios para escolher entre XML e JSON.
-
-Um XML bem formado cumpre as regras sintáticas da linguagem: um único elemento raiz, tags bem aninhadas e fechadas, atributos entre aspas e caracteres especiais escapados (`&lt;`, `&amp;`). Um XML válido é bem formado e, além disso, respeita um esquema (DTD ou, preferencialmente, XSD) que define os elementos permitidos, os tipos de dados, a cardinalidade e as restrições. No BiblioPI, `<dc:date>2025-13-40</dc:date>` é bem formado, mas inválido se o catalogo.xsd exigir `xs:date`.
-
-O XSD supera a DTD porque define tipos de dados (inteiros, datas, decimais), enquanto a DTD trata tudo como texto; integra-se com namespaces; é escrito em XML, podendo ser processado pelas mesmas ferramentas; e dá mais controlo sobre ordem e cardinalidade.
-
-Os namespaces evitam colisões de nomes quando se combinam vocabulários num documento. São identificados por URIs únicos: no catálogo, `dc:title` (Dublin Core) distingue-se dos elementos do repositório e do prefixo `adm`.
-
-Três critérios para escolher entre XML e JSON:
-
-1. **Verbosidade:** o JSON é mais compacto, sem tags de fecho; o XML é mais verboso.
-2. **Uso dominante:** o JSON domina nas APIs REST e aplicações web e mobile; o XML nos documentos complexos, no SOAP e no intercâmbio B2B.
-3. **Tipos e recursos:** o JSON tem tipos nativos (string, number, boolean, null, object, array); o XML trata tudo como texto e depende do XSD, mas oferece atributos, namespaces e conteúdo misto.
-
-
->P8: Distinga compressão com e sem perdas. Relacione entropia e comprimento médio do código de Huffman. Em que condições a RLE aumenta o tamanho dos dados?
-
-A compressão sem perdas remove redundâncias e permite reconstruir exatamente o original; aplica-se a dados críticos, texto e programas (RLE, Huffman, Lempel-Ziv). A compressão com perdas elimina detalhes pouco percetíveis e aplica-se a multimédia (JPEG, MP3, MP4). No BiblioPI, o catalogo.xml só admite compressão sem perdas; o vídeo de uma conferência pode usar MP4.
-
-A entropia de cada símbolo calcula-se pela sua probabilidade, Sₓ = −log₂(Pₓ), e o Huffman atribui códigos curtos aos símbolos frequentes e longos aos raros, reduzindo o número médio de bits por símbolo (Teixeira, 2026a). A entropia média, H = Σ Pₓ·Sₓ, é o limite mínimo desse número médio para qualquer código sem perdas, e o comprimento médio do Huffman cumpre H ≤ L < H + 1 (Cover & Thomas, 2006). No exercício L–P das aulas, H ≈ 2,24 e L ≈ 2,26 bits por símbolo: eficiência H/L de cerca de 99 %.
-
-A RLE (*run-length encoding*) substitui cada sequência de símbolos iguais por um par contador + símbolo: «AAAAAA» passa a «6A». Por isso, aumenta o tamanho quando há poucas repetições seguidas: em «ABCD», cada símbolo isolado passa a ocupar dois («1A1B1C1D»), duplicando o tamanho (Salomon & Motta, 2010). É o caso da cadeia A_BIBLIOTECA_DIGITAL_DO_ISPGAYA, que não tem nenhum símbolo repetido consecutivamente.
-
-
 >P9: Descreva a hierarquia de memória e explique porque o RAID não substitui o backup. Compare os modelos de base de dados relacional, documental, chave-valor e em grafo.
 
 A hierarquia de memória organiza o armazenamento em camadas segundo o compromisso custo/capacidade/velocidade: quanto mais rápido o meio, mais caro por gigabyte e menor a capacidade. No topo estão os registos do processador e as caches; depois a RAM, volátil; abaixo os meios secundários (SSD, NVMe, HDD); e, na base, o armazenamento terciário, como fitas LTO. No BiblioPI, o índice de pesquisa ficaria em NVMe e o arquivo de longo prazo em fita.

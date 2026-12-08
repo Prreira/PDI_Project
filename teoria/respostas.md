@@ -5,7 +5,7 @@ Dados são elementos brutos e isolados, sem qualquer tipo de contexto, que sozin
 Consideremos a tese DOC-0011, *A Tradução de Banda Desenhada em Portugal*, entregue ao BiblioPI:
 
 1. Registo – o bibliotecário recolhe título, autora, data, instituição, grau e orientadora, procurando a máxima fidelidade. Risco: erros de digitação ou omissões, que comprometem todo o ciclo seguinte.
-2. Codificação – os dados passam a formatos normalizados: UTF-8, identificador DOC-0011, língua pt-PT, tipo tese e CDU 741.5. Risco: usar ou interpretar a codificação errada, gerando mojibake no título ("Tradução" → "TraduÃ§Ã£o").
+2. Codificação – os dados passam a formatos normalizados: UTF-8, identificador DOC-0011, língua pt-PT, tipo tese. Risco: usar ou interpretar a codificação errada, gerando mojibake no título ("Tradução" → "TraduÃ§Ã£o").
 3. Armazenamento – o PDF e os metadados são guardados para uso futuro, com o hash SHA-256 do ficheiro. Risco: perda ou corrupção por falha de hardware ou ransomware. O hash deteta a corrupção, mas não a evita.
 4. Recuperação – um utilizador pesquisa no portal e obtém a tese quando precisa. Risco: resultados irrelevantes ou em falta (quem pesquisa "BD" ou "quadradinhos" não encontra a tese catalogada como "banda desenhada").
 
@@ -84,27 +84,27 @@ Para o evitar, os ficheiros são gravados em UTF-8 e a codificação é declarad
 - XML: com `encoding="UTF-8"` na declaração da primeira linha.
 - JSON: como não tem declaração interna, grava-se em UTF-8 e indica-se `charset=utf-8` no cabeçalho HTTP `Content-Type`.
 
-
 >P7: Distinga XML bem formado de XML válido. Porque supera o XSD a DTD? Para que servem os namespaces? Indique três critérios para escolher entre XML e JSON.
 
-Um XML bem formado segue as regras sintáticas fundamentais da linguagem, que são apenas um único elemento raiz, as tags estão bem aninhadas e fechadas, os atributos estão entre aspas e os caracteres especiais estão corretamente representados, enquanto um XML válido, atende a todos os requisitos anteriores e garante a conformidade com um esquema formal (DTD ou, preferencialmente, XSD), que estipula os elementos permitidos, os tipos de dados, a cardinalidade e as restrições estruturais.
+Um XML bem formado cumpre as regras sintáticas da linguagem: um único elemento raiz, tags bem aninhadas e fechadas, atributos entre aspas e caracteres especiais escritos como entidades. Já um XML válido tem de ser bem formado e respeitar um esquema (DTD ou XSD), que define que elementos existem, de que tipo e quantas vezes. No BiblioPI, o `nao_bem_formado.xml` nem chega a ser lido, porque tem um atributo sem aspas, enquanto o `catalogo_invalido.xml` é lido mas falha a validação, porque o `id="ID-99"` não segue o padrão `DOC-\d{4}`.
 
-O XSD é superior ao DTD pois possibilita a definição de tipos de dados específicos, como inteiros, datas e decimais, incorpora namespaces e é escrito na própria sintaxe XML.
+O XSD supera a DTD porque define tipos de dados e restrições, integra namespaces e é escrito em XML.
 
-Os namespaces servem para prevenir colisões e conflitos de nomes ao combinar diversos vocabulários em um único documento. 
+Os namespaces evitam colisões de nomes quando se combinam vocabulários num documento. O `catalogo.xml` junta três, o do BiblioPI, o Dublin Core (`dc:title`) e o administrativo (`adm:estado`), e o prefixo indica a que vocabulário pertence cada elemento.
 
-Para escolhermos entre XML e JSON, temos de ter atenção à verbosidade, que no JSON apresenta uma verbosidade bem menor por não precisar de tags de fecho, enquanto o XML é notavelmente mais verboso,o uso dominante, que no JSON é o formato mais comum em APIs REST, aplicativos web mobile e interações com JavaScript, enquanto o XML é mais adequado para documentos elaborados, SOAP e intercambialidade em ecossistemas corporativos legados ou B2B, e por fim temos os tipos de dados nativos, que para o JSON possui suporte nativo para tipos de dados (como string, number, boolean, null, object e array), enquanto o XML trata tudo como texto de forma nativa, dependendo do XSD para definir outros tipos.
+Três critérios para escolher entre XML e JSON:
 
+- Verbosidade: o JSON é mais compacto, por não ter tags de fecho.
+- Uso dominante: o JSON domina nas APIs REST e nas aplicações móveis, enquanto o XML se usa em documentos com conteúdo misto e no intercâmbio B2B.
+- Tipos de dados: o JSON distingue texto, números, booleanos, listas e objetos, enquanto o XML trata tudo como texto e precisa do XSD para definir tipos.
 
 >P8: Distinga compressão com e sem perdas. Relacione entropia e comprimento médio do código de Huffman. Em que condições a RLE aumenta o tamanho dos dados?
 
-A compressão com perdas baseia-se na eliminação dos detalhes e é utilizada para comprimir ficheiros multimédia, suporta formatos como JPEG, MP3 e MP4, agora na compressão sem perdas baseia-se na remoção das redundâncias da informação e é usada para comprimir dados críticos, texto e programas, utilizando algoritmos como Run-length, Huffman ou Lempel-Ziv.
+A compressão com perdas descarta detalhes que quase não se notam e não pode ser desfeita, mas reduz muito o tamanho, usa-se em imagem, som e vídeo, como as capas em JPEG ou os podcasts em MP3 do BiblioPI. A compressão sem perdas reduz o tamanho sem tirar informação, e o descompressor recupera o original bit a bit, servindo apenas para texto, programas e dados como o `catalogo.xml`, onde um dígito trocado num ISBN estraga o registo.
 
-A entropia é diretamente calculada com base numa probabilidade matemática através da fórmula $S_x = -log_2(P_x)$, que representa o limite teórico mínimo de bits necessários para representar um símbolo, a sua relação com o código de Huffman é direta, devido ao algoritmo basear-se nessas mesmas probabilidades para tentar reduzir o comprimento médio do código, atribuindo códigos binários mais curtos aos símbolos mais frequentes, e códigos mais longos aos símbolos menos frequentes.
+A entropia mede a informação de cada símbolo, quanto mais raro, mais bits vale, e calcula-se com $Sx = −log2(Px)$. O Huffman usa as mesmas probabilidades para dar códigos curtos aos símbolos frequentes e longos aos raros, por isso o comprimento médio do código fica muito perto da entropia média da cadeia.
 
-Em que condições a RLE aumenta o tamanho dos dados?
--------Não há informação nos slides!!--------
-
+A RLE (run-length encoding) substitui cada sequência de símbolos iguais por um par contagem + símbolo: "AAAAAA" passa a "6A". Só poupa espaço quando há sequências longas, como numa imagem com grandes áreas da mesma cor. Quando há poucas repetições seguidas, aumenta o tamanho, porque cada símbolo isolado passa a ocupar dois: "ABCD" passa a "1A1B1C1D", o dobro.
 
 >P9: Descreva a hierarquia de memória e explique porque o RAID não substitui o backup. Compare os modelos de base de dados relacional, documental, chave-valor e em grafo.
 
@@ -140,3 +140,5 @@ No enviesamento semântico nos sistemas de classificação acontece quando não 
 ### Fontes Externas
 
 >P3 - Gonçalo Oliveira, H., & Gomes, P. (2011). Onto.PT: Construção automática de uma ontologia lexical para o português. In A. R. Luís (Coord.), *Estudos de linguística* (Vol. 1, pp. 161–180). Imprensa da Universidade de Coimbra. https://dl.uc.pt/rest/bitstreams/11299425/retrieve
+
+>P8 - Fiergolla, S., & Wolf, P. (2021). *Improving run length encoding by preprocessing*. arXiv. https://arxiv.org/abs/2101.05329

@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "biblioteca": "BiblioPI",
+  "perfis": [
+    {
+      "id": "estudante",
+      "nome": "Estudante"
+    },
+    {
+      "id": "docente",
+      "nome": "Docente"
+    },
+    {
+      "id": "utilizador_autorizado",
+      "nome": "Utilizador autorizado a consultar obras raras"
+    }
+  ],
+  "tipos_obra": [
+    {
+      "id": "normal",
+      "nome": "Obra normal"
+    },
+    {
+      "id": "reserva",
+      "nome": "Obra de reserva"
+    },
+    {
+      "id": "rara",
+      "nome": "Obra rara"
+    }
+  ],
+  "regras": [
+    {
+      "id": "R1",
+      "texto_original": "Os estudantes podem requisitar até 5 livros durante 15 dias.",
+      "perfis_aplicaveis": ["estudante"],
+      "tipos_obra_aplicaveis": ["normal", "reserva"],
+      "condicoes": [
+        {
+          "id": "R1-C1",
+          "atributo": "livros_requisitados_em_simultaneo",
+          "operador": "<=",
+          "valor": 5,
+          "unidade": "livros"
+        }
+      ],
+      "consequencias": {
+        "prazo_emprestimo": {
+          "operador": "<=",
+          "valor": 15,
+          "unidade": "dias_corridos"
+        }
+      },
+      "excecoes": [
+        {
+          "ref_regra": "R4",
+          "descricao": "As obras raras não podem ser requisitadas (apenas consultadas na sala de leitura)."
+        }
+      ],
+      "decisoes": [
+        "\"até 5 livros\" refere-se a livros em empréstimo em simultâneo, e não ao total acumulado ao longo do tempo.",
+        "\"15 dias\" são dias corridos (de calendário) e é o prazo máximo por requisição.",
+        "\"estudantes\" inclui todos os estudantes com cartão de leitor ativo."
+      ]
+    },
+    {
+      "id": "R2",
+      "texto_original": "Os docentes têm prazos maiores e não pagam multas, exceto nas obras de reserva.",
+      "perfis_aplicaveis": ["docente"],
+      "tipos_obra_aplicaveis": ["normal", "reserva"],
+      "condicoes": [
+        {
+          "id": "R2-C1",
+          "atributo": "tipo_obra",
+          "operador": "==",
+          "valor_texto": "normal"
+        }
+      ],
+      "consequencias": {
+        "prazo_emprestimo": {
+          "operador": "<=",
+          "valor": 30,
+          "unidade": "dias_corridos"
+        },
+        "multa": {
+          "aplica": false
+        }
+      },
+      "excecoes": [
+        {
+          "id": "R2-E1",
+          "tipo_obra": "reserva",
+          "descricao": "Nas obras de reserva o docente paga multa, calculada como na regra R3.",
+          "multa": {
+            "aplica": true,
+            "ref_regra": "R3"
+          },
+          "prazo_emprestimo": {
+            "operador": "<=",
+            "valor": 15,
+            "unidade": "dias_corridos"
+          }
+        }
+      ],
+      "decisoes": [
+        "\"prazos maiores\" é impreciso; foi fixado o prazo de 30 dias corridos para os docentes (o dobro do prazo dos estudantes).",
+        "Nas obras de reserva o docente mantém o prazo de 15 dias, igual ao dos estudantes.",
+        "\"exceto nas obras de reserva\" aplica-se apenas à isenção de multas."
+      ]
+    },
+    {
+      "id": "R3",
+      "texto_original": "É aplicada uma multa de 0,50 € por dia a partir do terceiro dia de atraso.",
+      "perfis_aplicaveis": ["estudante", "docente"],
+      "tipos_obra_aplicaveis": ["normal", "reserva"],
+      "condicoes": [
+        {
+          "id": "R3-C1",
+          "atributo": "dias_atraso",
+          "operador": ">=",
+          "valor": 3,
+          "unidade": "dias_corridos"
+        }
+      ],
+      "consequencias": {
+        "multa": {
+          "aplica": true,
+          "valor_por_dia": 0.50,
+          "moeda": "EUR",
+          "dias_sem_multa": 2,
+          "formula": "0.50 * (dias_atraso - 2)"
+        }
+      },
+      "excecoes": [
+        {
+          "ref_regra": "R2",
+          "descricao": "Os docentes só pagam multa nas obras de reserva."
+        }
+      ],
+      "decisoes": [
+        "Os dias 1 e 2 de atraso não são cobrados; a multa conta a partir do 3.º dia, inclusive (no 3.º dia de atraso a multa é de 0,50 €).",
+        "A multa total é 0,50 € x (dias_atraso - 2), sem retroativos para os dias 1 e 2.",
+        "Não existe limite máximo para o valor da multa.",
+        "A regra aplica-se a estudantes e, nas obras de reserva, a docentes."
+      ]
+    },
+    {
+      "id": "R4",
+      "texto_original": "As obras raras só podem ser consultadas na sala de leitura por utilizadores autorizados.",
+      "perfis_aplicaveis": ["estudante", "docente", "utilizador_autorizado"],
+      "tipos_obra_aplicaveis": ["rara"],
+      "condicoes": [
+        {
+          "id": "R4-C1",
+          "atributo": "tipo_obra",
+          "operador": "==",
+          "valor_texto": "rara"
+        },
+        {
+          "id": "R4-C2",
+          "atributo": "autorizacao_obras_raras",
+          "operador": "==",
+          "valor_texto": "autorizado"
+        },
+        {
+          "id": "R4-C3",
+          "atributo": "local_consulta",
+          "operador": "==",
+          "valor_texto": "sala_de_leitura"
+        }
+      ],
+      "consequencias": {
+        "consulta_permitida": true,
+        "requisicao_domiciliaria": {
+          "permitida": false,
+          "limite_livros": 0,
+          "unidade": "livros"
+        }
+      },
+      "excecoes": [
+        {
+          "descricao": "Não há exceções: sem autorização ou fora da sala de leitura, a consulta é recusada."
+        }
+      ],
+      "decisoes": [
+        "\"só\" implica que as três condições (obra rara, utilizador autorizado, sala de leitura) são necessárias em simultâneo.",
+        "\"consultadas\" exclui a requisição para fora da biblioteca.",
+        "Qualquer estudante ou docente pode ser utilizador autorizado; a autorização é atribuída pela biblioteca."
+      ]
+    }
+  ]
+}

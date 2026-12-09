@@ -2,7 +2,7 @@
 
 ## 1. Pressupostos
 
-O acervo do BiblioPI (subtema Cultura Pop) tem 20 documentos: livros, artigos, teses e alguns recursos multimédia. Os metadados quase não ocupam espaço, porque o `catalogo.xml` tem 28 608 bytes e o `catalogo.json` 29 539. O que pesa mesmo são os documentos, sobretudo os multimédia.
+O acervo do BiblioPI (subtema Cultura Pop) tem 20 documentos: livros, artigos, teses e alguns recursos multimédia. Os metadados quase não ocupam espaço, porque o `catalogo.xml` tem 29 195 bytes e o `catalogo.json` 30 414. O que pesa mesmo são os documentos, sobretudo os multimédia.
 
 Para dimensionar, partimos destes valores:
 
@@ -87,7 +87,7 @@ A base operacional é relacional (utilizadores e empréstimos). O catálogo desc
 | `utilizador` | `num_utilizador`, `cod_perfil`, `autorizado_obras_raras` | `num_utilizador` | `cod_perfil` → `perfil` |
 | `emprestimo` | `id_emprestimo`, `num_utilizador`, `id_doc`, `modalidade`, `data_inicio`, `data_limite`, `data_devolucao` | `id_emprestimo` | `num_utilizador` → `utilizador`; `id_doc` → `documento` |
 
-Quanto aos domínios, `categoria` aceita «geral», «reserva» e «rara»; `modalidade` aceita «domicílio» ou «sala de leitura»; `isento_multa` é sim/não (os docentes têm sim). Não criámos tabela para as multas, porque se calculam a partir das datas do empréstimo e assim não guardamos nada repetido.
+Quanto aos domínios, `categoria` aceita «normal», «reserva» e «rara», os tipos de obra das regras da T2; `modalidade` aceita «domicílio» ou «sala de leitura»; `isento_multa` é sim/não (os docentes têm sim). Não criámos tabela para as multas, porque se calculam a partir das datas do empréstimo e assim não guardamos nada repetido.
 
 ### Consultas (linguagem natural estruturada)
 
@@ -141,7 +141,8 @@ Todos os backups correm às 02:00, que é quando o portal tem menos movimento.
 
 | Cópia | Retenção | Onde |
 |---|---|---|
-| Incrementais e diferenciais | 30 dias | HDD local e cloud |
+| Incrementais | 30 dias | HDD local |
+| Diferenciais | 30 dias | HDD local e cloud |
 | Completo semanal | 12 semanas | HDD local e cloud |
 | Completo mensal | 12 meses | Cloud e LTO |
 | Completo anual | 10 anos | LTO e cloud |
@@ -170,4 +171,4 @@ Se o local inteiro for destruído, restaurar a partir da cloud ou das fitas pode
 
 - Slides e materiais de apoio da unidade curricular Processamento de Informação (ISPGAYA, 2026/2027).
 - Regulamento (UE) 2016/679 (RGPD).
-- Veeam. «O que é a regra de backup 3-2-1?» https://www.veeam.com/blog/pt/321-backup-rule.html
+- Veeam. «O que é a regra 3-2-1 de backup?» https://www.veeam.com/blog/pt/321-backup-rule.html

@@ -189,7 +189,8 @@ Discrepâncias encontradas: nenhuma entre o `catalogo.xml`, o `catalogo.json` e 
 
 **T8 - Armazenamento e backup**
 
-- O plano de armazenamento e de backup é uma proposta. Não foi montado nem testado num sistema real, por isso os tempos de cópia e de restauro não foram medidos.
+- O plano de armazenamento e de backup é uma proposta. Não foi montado nem testado num sistema real, por isso os tempos de restauro da secção 7 do `armazenamento.md` são estimativas calculadas a partir da velocidade da rede, e não medições.
+- O dimensionamento (60 GB por ano e cerca de 2 000 utilizadores) é uma hipótese do grupo, porque não há dados reais de uso do BiblioPI.
 
 **T9 - Integração, README e verificação final**
 

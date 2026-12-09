@@ -18,3 +18,9 @@ elemento;
 e pode dar origem a procedimento disciplinar.
 
  Vila Nova de Gaia, 9 de dezembro de 2026
+
+| N.º de aluno | Nome completo |
+|---|---|
+| 2024103850 | Luis Filipe Gonçalves Pereira |
+| 2024104849 | David Queirós Monteiro Carido |
+| 2024103637 | Tomás Daniel Oliveira Pereira |

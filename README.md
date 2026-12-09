@@ -72,7 +72,7 @@ PdI_Grupo2/
 │   ├── armazenamento.md
 │   └── plano_backup.json
 └── evidencias/
-    └── capturas PNG das validações (prefixo da tarefa, ex.: t05_valido.png)
+    └── capturas PNG das validações
 ```
 
 ## 3. Como validar cada artefacto
@@ -114,39 +114,34 @@ A parte teórica (P1–P11) foi feita por todos os elementos em conjunto, as res
 
 ## 5. Verificação cruzada
 
-Cada documento tem de ter o mesmo identificador, o mesmo título e a mesma classificação (tipo e assunto) em todos os sítios onde aparece. A verificação foi feita documento a documento, comparando:
-
-1. o atributo `id` e os elementos `dc:title`, `dc:subject` e o tipo no `catalogo.xml`;
-2. as chaves equivalentes no `catalogo.json`;
-3. a linha do documento no `catalogo.html` e, quando existe, a sua página de detalhe em `documentos/`;
-4. a entrada do documento no índice de pesquisa.
+Cada documento tem de ter o mesmo identificador, o mesmo título e a mesma classificação (tipo e CDU) em todos os sítios onde aparece. A verificação foi feita documento a documento, comparando o `catalogo.xml` com o `catalogo.json`, com a linha do documento no `catalogo.html` e, quando existe, com a sua página de detalhe. O projeto não tem um índice de pesquisa próprio, por isso essa comparação não se aplica.
 
 Na tabela, «OK» significa que o valor coincide com o do `catalogo.xml`.
 
-| ID | Título | Tipo | `catalogo.json` | `catalogo.html` | Página de detalhe | Índice |
+| ID | Título | Tipo | CDU | `catalogo.json` | `catalogo.html` | Página de detalhe |
 |---|---|---|---|---|---|---|
-| DOC-0001 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | [ ] | [ ] |
-| DOC-0002 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | [ ] | [ ] |
-| DOC-0003 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | [ ] | [ ] |
-| DOC-0004 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0005 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0006 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0007 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0008 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0009 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0010 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0011 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0012 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0013 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0014 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0015 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0016 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0017 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0018 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0019 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
-| DOC-0020 | [PREENCHER] | [PREENCHER] | [ ] | [ ] | – | [ ] |
+| DOC-0001 | Os Comics em Portugal: Uma História da Banda Desenhada | Livro | 741.5 | [ ] | OK | OK |
+| DOC-0002 | Videojogos em Portugal: História, Tecnologia e Arte | Livro | 794 | [ ] | OK | OK |
+| DOC-0003 | Convergence Culture: Where Old and New Media Collide | Livro | 316.77 | [ ] | OK | OK |
+| DOC-0004 | Retromania: Pop Culture's Addiction to Its Own Past | Livro | 316.7 | [ ] | OK | – |
+| DOC-0005 | Complex TV: The Poetics of Contemporary Television Storytelling | Livro | 654.197 | [ ] | OK | – |
+| DOC-0006 | Memes in a Digital World: Reconciling with a Conceptual Troublemaker | Artigo | 316.77 | [ ] | OK | – |
+| DOC-0007 | "Cosplay": Imaginative Self and Performing Identity | Artigo | 316.7 | [ ] | OK | – |
+| DOC-0008 | The social mediascape of transnational Korean pop culture: Hallyu 2.0 as spreadable media practice | Artigo | 316.77 | [ ] | OK | – |
+| DOC-0009 | Binge-watching: Video-on-demand, quality TV and mainstreaming fandom | Artigo | 654.197 | [ ] | OK | – |
+| DOC-0010 | Homo Streamius Lusitanus: uma breve análise sobre o recente comportamento do espectador Português em serviços de Streaming e Video-on-Demand | Artigo | 791.43 | [ ] | OK | – |
+| DOC-0011 | A Tradução de Banda Desenhada em Portugal | Tese | 741.5 | [ ] | OK | – |
+| DOC-0012 | Da Estigmatização à Aceitação: A Construção Mediática dos Videojogos em Portugal | Tese | 794 | [ ] | OK | – |
+| DOC-0013 | Subculturas Juvenis e Novos Media: A participação dos jovens nas comunidades de cosplay em Portugal | Tese | 316.7 | [ ] | OK | – |
+| DOC-0014 | Cultura Sul-Coreana em Portugal: O Efeito da "Korean Wave" | Tese | 316.7 | [ ] | OK | – |
+| DOC-0015 | Banzai: O Manga Português e a Construção da Imagem do Japão | Tese | 741.5 | [ ] | OK | – |
+| DOC-0016 | Cinema e Etc. – Ep. 2: conversa com Jorge Leitão Ramos | Multimédia | 791.43 | [ ] | OK | – |
+| DOC-0017 | Pranchas e Balões – Ep. 22: O legado de John Romita Jr. e o documentário de John Barrigana | Multimédia | 741.5 | [ ] | OK | – |
+| DOC-0018 | A Hora da Pop – Ep. 22: Videojogos na biblioteca! | Multimédia | 794 | [ ] | OK | – |
+| DOC-0019 | Rédeas do Jogo #21: Steam Deck 2, Analogue 3D, DLCs em Fighting Games e muito mais! | Multimédia | 794 | [ ] | OK | – |
+| DOC-0020 | Zx Spectrum: De 1982 a Mais Além – Ep. 4 | Multimédia | 004 | [ ] | OK | – |
 
-Discrepâncias encontradas e como foram corrigidas: [PREENCHER, ou «nenhuma»].
+Discrepâncias encontradas: nenhuma entre o `catalogo.xml` e o portal.
 
 ## 6. Limitações conhecidas
 

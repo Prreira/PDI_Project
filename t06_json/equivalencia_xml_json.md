@@ -1,8 +1,8 @@
 # T6 – Equivalência XML ↔ JSON
 
-Ficheiros desta pasta: `catalogo.xml` e `catalogo.xsd` (origem), `catalogo.json`, `catalogo.schema.json` (JSON Schema draft 2020-12), `testes/catalogo_invalido.json` e `testes/catalogo_sintaxe_invalida.json`.
+Ficheiros desta pasta: `catalogo.xml` e `catalogo.xsd` (origem), `catalogo.json`, `catalogo.schema.json` (JSON Schema draft 2020-12), `testes/catalogo_invalido.json` e `testes/sintaxe_invalida.json`.
 
-O `catalogo.json` foi obtido do `catalogo.xml` por script e contém os mesmos 20 documentos (5 livro, 5 artigo, 5 tese, 5 multimedia). Validador usado: Python `jsonschema` 4.26 (draft 2020-12, com verificação de `format`). O `catalogo.json` valida sem erros contra o schema.
+O `catalogo.json` foi construído a partir do `catalogo.xml`, seguindo o mapeamento da secção 1, e contém os mesmos 20 documentos (5 livro, 5 artigo, 5 tese, 5 multimedia). Os identificadores, títulos, criadores, relações e dados administrativos foram conferidos um a um com o XML. Validador usado: jsonschemavalidator.net (draft 2020-12). O `catalogo.json` valida sem erros contra o schema; as capturas estão em `evidencias/t06_*.png`.
 
 ## 1. Tabela de mapeamento XML → JSON
 
@@ -36,56 +36,61 @@ O JSON indentado mede-se tal como foi entregue. Na versão minificada retiram-se
 
 ### 3.1 `testes/catalogo_invalido.json` (erros semânticos)
 
-Cópia do catálogo válido com 14 erros introduzidos de propósito. Mensagens do validador (em inglês, tal como saem):
+Cópia do catálogo válido com 14 erros introduzidos de propósito, cada um a violar uma regra diferente. O jsonschemavalidator.net mostra 30 mensagens: as 14 abaixo mais 16 que vêm do `oneOf` (ver nota). Mensagens do validador, tal como saem:
 
 | # | Localização | Regra violada | Mensagem do validador |
 |---|---|---|---|
-| 1 | `$.catalogo.documentos[0].id` | `pattern` | 'DOC-12' does not match '^DOC-\\d{4}$' |
-| 2 | `$.catalogo.documentos[1].ano_publicacao` | `minimum` | 1850 is less than the minimum of 1900 |
-| 3 | `$.catalogo.documentos[2].criadores` | `minItems` | [] should be non-empty |
-| 4 | `$.catalogo.documentos[3].administrativo.estado` | `enum` | 'perdido' is not one of ['disponivel', 'emprestado', 'reservado', 'arquivo'] |
-| 5 | `$.catalogo.documentos[4]` | `additionalProperties` | Additional properties are not allowed ('extra' was unexpected) |
-| 6 | `$.catalogo.documentos[5]` | `required` | 'titulo' is a required property |
-| 7 | `$.catalogo.documentos[6].data` | `format` | '2013/01/01' is not a 'date' |
-| 8 | `$.catalogo.documentos[7].relacionados` | `uniqueItems` | ['DOC-0003', 'DOC-0003'] has non-unique elements |
-| 9 | `$.catalogo.documentos[8].detalhe` | `oneOf` | {'tipo': 'artigo', 'doi': 'doi-invalido', 'revista': 'International Journal of Cultural Studies', 'volume':... |
-| 10 | `$.catalogo.documentos[9].administrativo.hash_ficheiro` | `pattern` | 'abc123' does not match '^[a-f0-9]{64}$' |
-| 11 | `$.catalogo.repositorio` | `const` | 'BiblioPI' was expected |
-| 12 | `$.meta.contacto` | `format` | 'sem-arroba' is not a 'email' |
-| 13 | `$.meta.gerado_em` | `format` | 'ontem' is not a 'date-time' |
-| 14 | `$.meta.origem` | `format` | 'isto não é um uri' is not a 'uri' |
+| 1 | `meta.gerado_em` | `format` (date-time) | String 'ontem' does not validate against format 'date-time'. |
+| 2 | `meta.origem` | `format` (uri) | String 'isto não é um uri' does not validate against format 'uri'. |
+| 3 | `meta.contacto` | `format` (email) | String 'sem-arroba' does not validate against format 'email'. |
+| 4 | `catalogo.repositorio` | `const` | Value "OutraBiblioteca" does not match const. |
+| 5 | `documentos[0].id` | `pattern` | String 'DOC-12' does not match regex pattern '^DOC-\d{4}$'. |
+| 6 | `documentos[1].ano_publicacao` | `minimum` | Integer 1850 is less than minimum value of 1900. |
+| 7 | `documentos[2].criadores` | `minItems` | Array item count 0 is less than minimum count of 1. |
+| 8 | `documentos[3].administrativo.estado` | `enum` | Value "perdido" is not defined in enum. |
+| 9 | `documentos[4]` | `additionalProperties` | Property 'extra' has not been defined and the schema does not allow additional properties. |
+| 10 | `documentos[5]` | `required` | Required properties are missing from object: titulo. |
+| 11 | `documentos[6].data` | `format` (date) | String '2013/01/01' does not validate against format 'date'. |
+| 12 | `documentos[7].relacionados` | `uniqueItems` | Non-unique array item at index 1. |
+| 13 | `documentos[8].detalhe` | `oneOf` | JSON is valid against no schemas from 'oneOf'. |
+| 14 | `documentos[9].administrativo.hash_ficheiro` | `pattern` | String 'abc123' does not match regex pattern '^[a-f0-9]{64}$'. |
 
-No erro de `oneOf` (DOC-0009), o validador não diz qual campo falhou (o `doi`) porque nenhuma das 4 variantes aceita o objeto; é uma limitação do `oneOf` em relação ao `xs:choice`.
+**Nota sobre o `oneOf` (erro 13).** O DOC-0009 é um artigo com o `doi` inválido ('doi-invalido'). O validador testa o objeto contra as 4 variantes (livro, tese, multimédia e artigo) e acrescenta 16 mensagens, uma por cada regra que cada variante viola. Só a mensagem sobre o padrão do DOI, `String 'doi-invalido' does not match regex pattern '^10\.\d{4,9}/[A-Za-z0-9._-]+$'.`, indica o erro real. As outras 15 são ruído das variantes que não correspondem ao tipo 'artigo' (`tipo` com valor errado, propriedades não permitidas e propriedades obrigatórias em falta). É uma limitação do `oneOf` em relação ao `xs:choice`, onde o XSD aponta diretamente o elemento errado.
 
-### 3.2 `testes/catalogo_sintaxe_invalida.json` (erro de sintaxe)
+### 3.2 `testes/sintaxe_invalida.json` (erro de sintaxe)
 
-Falta uma vírgula depois de `"repositorio": "BiblioPI"` e há uma vírgula a mais em `"subtema"`. O ficheiro nem chega a ser validado contra o schema, porque o parser falha primeiro:
+Falta uma vírgula depois de `"repositorio": "BiblioPI"` (linha 10) e há vírgulas a mais em `"subtema": "Cultura Pop",,,` (linha 11). O ficheiro nem chega a ser validado contra o schema, porque o parser falha primeiro. O jsonschemavalidator.net mostra «Error parsing JSON», com a seguinte mensagem, e marca a linha 11:
 
 ```
-Expecting ',' delimiter: line 11 column 5 (char 273)
+After parsing a value an unexpected character was encountered: ".
 ```
 
-## 4. Análise comparativa XML vs JSON (a preencher)
+O erro é apanhado na linha 11 e não na 10, porque é aí que o parser encontra o `"subtema"` quando esperava uma vírgula ou o fecho do objeto.
 
-Critérios (mínimo 8) para comparar XML e JSON neste catálogo. As colunas ficam por preencher com a vossa análise, que pode usar os números das secções 1 a 3.
+## 4. Análise comparativa XML vs JSON
+
+Os números vêm da secção 2 (XML com 28608 bytes; JSON indentado com 29539 bytes; JSON minificado com 20376 bytes).
 
 | # | Critério | XML | JSON |
 |---|---|---|---|
-| 1 | Tamanho / verbosidade | | |
-| 2 | Legibilidade para humanos | | |
-| 3 | Validação (XSD vs JSON Schema) | | |
-| 4 | Integridade referencial (`key`/`keyref`) | | |
-| 5 | Conteúdo misto e documentos de texto | | |
-| 6 | Namespaces e reutilização de vocabulários | | |
-| 7 | Facilidade de processamento em código e em APIs | | |
-| 8 | Suporte de ferramentas e transformação (XSLT, XPath vs jq) | | |
+| 1 | Tamanho / verbosidade | Cada valor é repetido na etiqueta de abertura e na de fecho, e há prefixos de namespace. Fica com 28608 bytes. | Só tem as chaves e os delimitadores. Indentado, mede 29539 bytes (+3,25 %), porque a indentação pesa; minificado, mede 20376 bytes (−28,78 %). |
+| 2 | Legibilidade para humanos | Fácil de ler em documentos com texto, mas as etiquetas e os namespaces carregam a leitura. Permite comentários. | Mais curto e direto para dados estruturados. Não tem comentários. |
+| 3 | Validação (XSD vs JSON Schema) | O XSD é muito completo: tipos nomeados, `xs:choice`, conteúdo misto e valores por omissão. É um padrão do W3C, estável há muitos anos. | O JSON Schema (draft 2020-12) cobre `pattern`, `enum`, `oneOf` e `format`, mas os validadores podem não verificar o `format`. Os erros do `oneOf` são menos claros (ver 3.1). |
+| 4 | Integridade referencial | `xs:key` e `xs:keyref` garantem que os `id` são únicos e que cada `relacionado` aponta para um documento que existe. | Não há equivalente. `uniqueItems` só evita repetições dentro de um array, e a existência dos `DOC-xxxx` referidos teria de ser verificada à parte. |
+| 5 | Conteúdo misto e documentos de texto | Suporta nativamente texto com marcas no meio (`<termo>` dentro do `<resumo>`), sem perder a posição. | Não suporta. Separámos `texto` e `termos`, e perde-se a posição de cada termo. |
+| 6 | Namespaces e reutilização de vocabulários | Os namespaces (`dc:`, `adm:`) misturam vocabulários sem conflitos de nomes e mantêm a origem de cada campo (Dublin Core). | Não existem; os prefixos desaparecem e a origem semântica perde-se (só a podemos sugerir com agrupamentos como `administrativo`). |
+| 7 | Processamento em código e em APIs | Exige um analisador próprio e navegação por elementos e atributos. É mais pesado de manipular. | Corresponde diretamente a objetos e arrays da maioria das linguagens, e é o formato habitual das APIs web. |
+| 8 | Suporte de ferramentas e transformação | Tem XPath e XSLT para consultar e transformar, e muito suporte em bibliotecas e repositórios institucionais. | Tem `jq` e suporte em praticamente todas as linguagens, mas sem uma linguagem de transformação padronizada tão completa como o XSLT. |
+| 9 | Tipos de dados | Todos os valores são texto; os tipos vêm do XSD (`xs:date`, `xs:decimal`), o que preserva, por exemplo, `22.50`. | Tem número, booleano, texto, array e objeto, mas `22.50` passa a `22.5`. |
 
-## 5. Recomendação para o BiblioPI (a preencher)
+## 5. Recomendação para o BiblioPI
 
-Fundamentar a escolha para três usos: **armazenamento**, **intercâmbio** e **API**.
+Não propomos um formato único, mas uma divisão de funções. O XML é a fonte de verdade dos registos e o JSON serve os utilizadores e as aplicações.
 
 | Uso | Formato recomendado | Justificação |
 |---|---|---|
-| Armazenamento | | |
-| Intercâmbio | | |
-| API | | |
+| Armazenamento | XML (com `catalogo.xsd`) | O registo de cada documento precisa de garantias que só o XSD dá aqui: unicidade dos `id` e relações válidas entre documentos (`xs:key`/`xs:keyref`), resumos com termos marcados no texto (conteúdo misto) e vocabulários separados por namespace (Dublin Core e administrativo). Tudo isto evita perder informação e erros no catálogo. |
+| Intercâmbio | XML | A troca de metadados com outras bibliotecas e repositórios usa muito o Dublin Core em XML. Mantemos os namespaces e o esquema, e a outra parte pode validar o ficheiro que recebe com o mesmo XSD. |
+| API | JSON (com `catalogo.schema.json`) | As aplicações e o portal lidam melhor com JSON: é mais curto (20376 bytes minificado, contra 28608 do XML), converte-se direto para objetos e é o formato comum das APIs web. O JSON Schema valida o formato dos pedidos e das respostas. |
+
+As perdas da conversão (secção 1) são aceitáveis na API, porque a versão completa e validada continua a ser o XML. Mas a verificação de que cada `DOC-xxxx` referido existe tem de ser feita pelo serviço que gera o JSON, porque o schema não a garante. Esta divisão é coerente com o plano de armazenamento da T8, onde o núcleo é relacional e o catálogo descritivo é exportado em JSON para a pesquisa e a API.

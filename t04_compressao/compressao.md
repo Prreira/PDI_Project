@@ -1,6 +1,6 @@
 # T4 – Compressão sem perdas: Huffman e entropia
 
-Original = 8 bits/carácter (ASCII). Custo da tabela (hipótese): por símbolo, 8 bits (símbolo) + 4 bits (comprimento) + bits do código.
+Original = 8 bits/carácter (ASCII). Em cada passo mostra-se a pilha ordenada por peso crescente; em caso de empate, ficam primeiro as folhas (pela ordem da tabela) e depois os nós novos, por ordem de criação. Custo da tabela (hipótese): por símbolo, 8 bits (símbolo) + 4 bits (comprimento) + bits do código.
 
 ## Caso comum: `A_BIBLIOTECA_DIGITAL_DO_ISPGAYA` (N=31, 14 símbolos)
 
@@ -27,19 +27,45 @@ H = 3.5600 bits/símbolo; entropia total = 110.36 bits.
 
 **Construção da árvore** (juntam-se os dois menores: 1.º → 0, 2.º → 1; N = nó novo)
 
-- Passo 1: junta C(1) [0] + E(1) [1] → N1(2)
-- Passo 2: junta P(1) [0] + S(1) [1] → N2(2)
-- Passo 3: junta Y(1) [0] + B(2) [1] → N3(3)
-- Passo 4: junta D(2) [0] + G(2) [1] → N4(4)
-- Passo 5: junta L(2) [0] + O(2) [1] → N5(4)
-- Passo 6: junta T(2) [0] + N1(2) [1] → N6(4)
-- Passo 7: junta N2(2) [0] + N3(3) [1] → N7(5)
-- Passo 8: junta ␣(_)(4) [0] + N4(4) [1] → N8(8)
-- Passo 9: junta N5(4) [0] + N6(4) [1] → N9(8)
-- Passo 10: junta A(5) [0] + I(5) [1] → N10(10)
-- Passo 11: junta N7(5) [0] + N8(8) [1] → N11(13)
-- Passo 12: junta N9(8) [0] + N10(10) [1] → N12(18)
-- Passo 13: junta N11(13) [0] + N12(18) [1] → N13(31)
+- **Passo 1**
+  - Pilha ordenada antes da junção: C(1) · E(1) · P(1) · S(1) · Y(1) · B(2) · D(2) · G(2) · L(2) · O(2) · T(2) · _(4) · A(5) · I(5)
+  - Junção: junta C(1) [0] + E(1) [1] → N1(2)
+- **Passo 2**
+  - Pilha ordenada antes da junção: P(1) · S(1) · Y(1) · B(2) · D(2) · G(2) · L(2) · O(2) · T(2) · N1(2) · _(4) · A(5) · I(5)
+  - Junção: junta P(1) [0] + S(1) [1] → N2(2)
+- **Passo 3**
+  - Pilha ordenada antes da junção: Y(1) · B(2) · D(2) · G(2) · L(2) · O(2) · T(2) · N1(2) · N2(2) · _(4) · A(5) · I(5)
+  - Junção: junta Y(1) [0] + B(2) [1] → N3(3)
+- **Passo 4**
+  - Pilha ordenada antes da junção: D(2) · G(2) · L(2) · O(2) · T(2) · N1(2) · N2(2) · N3(3) · _(4) · A(5) · I(5)
+  - Junção: junta D(2) [0] + G(2) [1] → N4(4)
+- **Passo 5**
+  - Pilha ordenada antes da junção: L(2) · O(2) · T(2) · N1(2) · N2(2) · N3(3) · _(4) · N4(4) · A(5) · I(5)
+  - Junção: junta L(2) [0] + O(2) [1] → N5(4)
+- **Passo 6**
+  - Pilha ordenada antes da junção: T(2) · N1(2) · N2(2) · N3(3) · _(4) · N4(4) · N5(4) · A(5) · I(5)
+  - Junção: junta T(2) [0] + N1(2) [1] → N6(4)
+- **Passo 7**
+  - Pilha ordenada antes da junção: N2(2) · N3(3) · _(4) · N4(4) · N5(4) · N6(4) · A(5) · I(5)
+  - Junção: junta N2(2) [0] + N3(3) [1] → N7(5)
+- **Passo 8**
+  - Pilha ordenada antes da junção: _(4) · N4(4) · N5(4) · N6(4) · A(5) · I(5) · N7(5)
+  - Junção: junta ␣(_)(4) [0] + N4(4) [1] → N8(8)
+- **Passo 9**
+  - Pilha ordenada antes da junção: N5(4) · N6(4) · A(5) · I(5) · N7(5) · N8(8)
+  - Junção: junta N5(4) [0] + N6(4) [1] → N9(8)
+- **Passo 10**
+  - Pilha ordenada antes da junção: A(5) · I(5) · N7(5) · N8(8) · N9(8)
+  - Junção: junta A(5) [0] + I(5) [1] → N10(10)
+- **Passo 11**
+  - Pilha ordenada antes da junção: N7(5) · N8(8) · N9(8) · N10(10)
+  - Junção: junta N7(5) [0] + N8(8) [1] → N11(13)
+- **Passo 12**
+  - Pilha ordenada antes da junção: N9(8) · N10(10) · N11(13)
+  - Junção: junta N9(8) [0] + N10(10) [1] → N12(18)
+- **Passo 13**
+  - Pilha ordenada antes da junção: N11(13) · N12(18)
+  - Junção: junta N11(13) [0] + N12(18) [1] → N13(31)
 
 **Cadeia codificada** (112 bits):
 
@@ -86,21 +112,51 @@ H = 3.7004 bits/símbolo; entropia total = 125.81 bits.
 
 **Construção da árvore** (juntam-se os dois menores: 1.º → 0, 2.º → 1; N = nó novo)
 
-- Passo 1: junta C(1) [0] + D(1) [1] → N1(2)
-- Passo 2: junta E(1) [0] + L(1) [1] → N2(2)
-- Passo 3: junta T(1) [0] + U(1) [1] → N3(2)
-- Passo 4: junta Y(1) [0] + B(2) [1] → N4(3)
-- Passo 5: junta G(2) [0] + O(2) [1] → N5(4)
-- Passo 6: junta P(2) [0] + R(2) [1] → N6(4)
-- Passo 7: junta N1(2) [0] + N2(2) [1] → N7(4)
-- Passo 8: junta N3(2) [0] + A(3) [1] → N8(5)
-- Passo 9: junta ␣(_)(3) [0] + N4(3) [1] → N9(6)
-- Passo 10: junta S(4) [0] + N5(4) [1] → N10(8)
-- Passo 11: junta N6(4) [0] + N7(4) [1] → N11(8)
-- Passo 12: junta N8(5) [0] + N9(6) [1] → N12(11)
-- Passo 13: junta I(7) [0] + N10(8) [1] → N13(15)
-- Passo 14: junta N11(8) [0] + N12(11) [1] → N14(19)
-- Passo 15: junta N13(15) [0] + N14(19) [1] → N15(34)
+- **Passo 1**
+  - Pilha ordenada antes da junção: C(1) · D(1) · E(1) · L(1) · T(1) · U(1) · Y(1) · B(2) · G(2) · O(2) · P(2) · R(2) · A(3) · _(3) · S(4) · I(7)
+  - Junção: junta C(1) [0] + D(1) [1] → N1(2)
+- **Passo 2**
+  - Pilha ordenada antes da junção: E(1) · L(1) · T(1) · U(1) · Y(1) · B(2) · G(2) · O(2) · P(2) · R(2) · N1(2) · A(3) · _(3) · S(4) · I(7)
+  - Junção: junta E(1) [0] + L(1) [1] → N2(2)
+- **Passo 3**
+  - Pilha ordenada antes da junção: T(1) · U(1) · Y(1) · B(2) · G(2) · O(2) · P(2) · R(2) · N1(2) · N2(2) · A(3) · _(3) · S(4) · I(7)
+  - Junção: junta T(1) [0] + U(1) [1] → N3(2)
+- **Passo 4**
+  - Pilha ordenada antes da junção: Y(1) · B(2) · G(2) · O(2) · P(2) · R(2) · N1(2) · N2(2) · N3(2) · A(3) · _(3) · S(4) · I(7)
+  - Junção: junta Y(1) [0] + B(2) [1] → N4(3)
+- **Passo 5**
+  - Pilha ordenada antes da junção: G(2) · O(2) · P(2) · R(2) · N1(2) · N2(2) · N3(2) · A(3) · _(3) · N4(3) · S(4) · I(7)
+  - Junção: junta G(2) [0] + O(2) [1] → N5(4)
+- **Passo 6**
+  - Pilha ordenada antes da junção: P(2) · R(2) · N1(2) · N2(2) · N3(2) · A(3) · _(3) · N4(3) · S(4) · N5(4) · I(7)
+  - Junção: junta P(2) [0] + R(2) [1] → N6(4)
+- **Passo 7**
+  - Pilha ordenada antes da junção: N1(2) · N2(2) · N3(2) · A(3) · _(3) · N4(3) · S(4) · N5(4) · N6(4) · I(7)
+  - Junção: junta N1(2) [0] + N2(2) [1] → N7(4)
+- **Passo 8**
+  - Pilha ordenada antes da junção: N3(2) · A(3) · _(3) · N4(3) · S(4) · N5(4) · N6(4) · N7(4) · I(7)
+  - Junção: junta N3(2) [0] + A(3) [1] → N8(5)
+- **Passo 9**
+  - Pilha ordenada antes da junção: _(3) · N4(3) · S(4) · N5(4) · N6(4) · N7(4) · N8(5) · I(7)
+  - Junção: junta ␣(_)(3) [0] + N4(3) [1] → N9(6)
+- **Passo 10**
+  - Pilha ordenada antes da junção: S(4) · N5(4) · N6(4) · N7(4) · N8(5) · N9(6) · I(7)
+  - Junção: junta S(4) [0] + N5(4) [1] → N10(8)
+- **Passo 11**
+  - Pilha ordenada antes da junção: N6(4) · N7(4) · N8(5) · N9(6) · I(7) · N10(8)
+  - Junção: junta N6(4) [0] + N7(4) [1] → N11(8)
+- **Passo 12**
+  - Pilha ordenada antes da junção: N8(5) · N9(6) · I(7) · N10(8) · N11(8)
+  - Junção: junta N8(5) [0] + N9(6) [1] → N12(11)
+- **Passo 13**
+  - Pilha ordenada antes da junção: I(7) · N10(8) · N11(8) · N12(11)
+  - Junção: junta I(7) [0] + N10(8) [1] → N13(15)
+- **Passo 14**
+  - Pilha ordenada antes da junção: N11(8) · N12(11) · N13(15)
+  - Junção: junta N11(8) [0] + N12(11) [1] → N14(19)
+- **Passo 15**
+  - Pilha ordenada antes da junção: N13(15) · N14(19)
+  - Junção: junta N13(15) [0] + N14(19) [1] → N15(34)
 
 **Cadeia codificada** (127 bits):
 

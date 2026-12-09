@@ -1,6 +1,6 @@
 # T6 – Equivalência XML ↔ JSON
 
-Ficheiros desta pasta: `catalogo.xml` e `catalogo.xsd` (origem), `catalogo.json`, `catalogo.schema.json` (JSON Schema draft 2020-12), `testes/catalogo_invalido.json` e `testes/sintaxe_invalida.json`.
+Ficheiros desta pasta: `catalogo.json`, `catalogo.schema.json` (JSON Schema draft 2020-12), `testes/catalogo_invalido.json` e `testes/sintaxe_invalida.json`. Origem: `t05_xml/catalogo.xml` e `t05_xml/catalogo.xsd`.
 
 O `catalogo.json` foi construído a partir do `catalogo.xml`, seguindo o mapeamento da secção 1, e contém os mesmos 20 documentos (5 livro, 5 artigo, 5 tese, 5 multimedia). Os identificadores, títulos, criadores, relações e dados administrativos foram conferidos um a um com o XML. Validador usado: jsonschemavalidator.net (draft 2020-12). O `catalogo.json` valida sem erros contra o schema; as capturas estão em `evidencias/t06_*.png`.
 
@@ -29,6 +29,8 @@ O `catalogo.json` foi construído a partir do `catalogo.xml`, seguindo o mapeame
 | `catalogo.xml` | 28608 | – |
 | `catalogo.json` (indentado, 2 espaços) | 29539 | +3.25 % |
 | `catalogo.json` (minificado) | 20376 | -28.78 % |
+
+Os tamanhos foram medidos com fins de linha LF. Os ficheiros entregues têm fins de linha CRLF, do Windows, que ocupam mais 1 byte por linha: o XML tem 587 linhas e passa a 29195 bytes, e o JSON indentado tem 875 linhas e passa a 30414 bytes. O JSON minificado não tem mudanças de linha, por isso mantém os 20376 bytes.
 
 O JSON indentado mede-se tal como foi entregue. Na versão minificada retiram-se os espaços e as mudanças de linha; o XML também poderia ser minificado, por isso a comparação mais justa é entre os dois ficheiros nas mesmas condições.
 

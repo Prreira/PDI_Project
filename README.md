@@ -83,13 +83,19 @@ Todos os ficheiros de texto estão em UTF-8. As capturas das validações estão
 |---|---|---|---|
 | `t01_registo/inquerito_dados.csv` | VS Code com a extensão CodeSnap | Abrir o ficheiro no VS Code e confirmar na barra de estado a codificação UTF-8. Captar o conteúdo com o CodeSnap e confirmar a linha de cabeçalho, o separador `;`, as 36 linhas (R01–R36) e os acentos corretos (ex.: «Póvoa de Varzim»). | `t01_csv.png` |
 | `t01_registo/analise_inquerito.xlsx` | Excel | Abrir a folha `estatisticas` e ativar Fórmulas → Mostrar Fórmulas (Ctrl + `). A captura mostra o início da folha (idade e localidades), onde todos os valores são fórmulas. Confirmar que o ficheiro é .xlsx, sem macros. | `t01_formulas.png` |
+| `t02_linguagem/regras.xml` | VS Code com a extensão XML (Red Hat) | Abrir o ficheiro e confirmar 0 erros de bem-formação no separador Problemas. | – |
+| `t02_linguagem/regras.json` | jsonschemavalidator.net | Colar o JSON à direita, com o esquema `{}` à esquerda, e confirmar que não há erros de sintaxe. | – |
+| `t03_conceitos/*.jpg` | Visualizador de imagens | Mapa mental: tema central, pelo menos 6 ramos e no máximo 4 níveis. Mapa concetual: pelo menos 15 proposições conceito–ligação–conceito. | – |
+| `t04_compressao/arvore_comum.xml` | VS Code com a extensão XML (Red Hat) | Abrir o ficheiro e confirmar 0 erros de bem-formação no separador Problemas. | – |
+| `t04_compressao/arvore_grupo.json` | jsonschemavalidator.net | Colar o JSON à direita, com o esquema `{}` à esquerda, e confirmar que não há erros de sintaxe. | – |
 | `t05_xml/catalogo.xml` | VS Code com a extensão XML (Red Hat) | Abrir a pasta `t05_xml/` inteira, para que o `catalogo.xsd` encontre o `dc_subset.xsd` e o `adm.xsd` importados. Confirmar 0 erros no separador Problemas. | `t05_valido.png` |
-| `t05_xml/testes/nao_bem_formado.xml` | VS Code com a extensão XML | Registar a mensagem de cada um dos 3 erros, corrigindo um de cada vez numa cópia de trabalho (ver abaixo). | `t05_nao_bem_formado_1.png` (1.º erro; as mensagens dos 3 erros estão no `validacao.md`) |
+| `t05_xml/testes/nao_bem_formado.xml` | VS Code com a extensão XML | Registar a mensagem de cada um dos 3 erros, corrigindo um de cada vez numa cópia de trabalho. | `t05_nao_bem_formado_1.png` (1.º erro; as mensagens dos 3 erros estão no `validacao.md`) |
 | `t05_xml/testes/catalogo_invalido.xml` | VS Code com a extensão XML | Registar as mensagens dos 6 ou mais erros de validade, cada um contra uma regra diferente do XSD. | `t05_invalido.png` |
 | `t06_json/catalogo.json` | jsonschemavalidator.net (draft 2020-12) | Colar o `catalogo.schema.json` à esquerda e o `catalogo.json` à direita; confirmar «No errors found». | `t06_valido.png` |
 | `t06_json/testes/catalogo_invalido.json` | jsonschemavalidator.net | Mesmo esquema; registar os 6 ou mais erros. | `t06_invalido_1.png` e `t06_invalido_2.png` (a lista de erros, em duas partes) |
 | `t06_json/testes/sintaxe_invalida.json` | jsonschemavalidator.net | Registar a mensagem do erro de sintaxe. | `t06_sintaxe.png` |
 | `t07_portal/**/*.html` | W3C Nu HTML Checker (validator.w3.org/nu) | Escolher «File upload», enviar cada uma das 7 páginas e confirmar «Document checking completed. No errors or warnings to show.» | `t07_index.png`, `t07_catalogo.png`, … (uma por página) |
+| `t08_armazenamento/plano_backup.json` | jsonschemavalidator.net | Colar o JSON à direita, com o esquema `{}` à esquerda, e confirmar que não há erros de sintaxe. | – |
 
 ## 4. Distribuição do trabalho
 
@@ -129,6 +135,8 @@ Na tabela, «OK» significa que o valor coincide com o do `catalogo.xml`. O port
 | DOC-0018 | A Hora da Pop – Ep. 22: Videojogos na biblioteca! | Multimédia | 794 | OK | OK | – |
 | DOC-0019 | Rédeas do Jogo #21: Steam Deck 2, Analogue 3D, DLCs em Fighting Games e muito mais! | Multimédia | 794 | OK | OK | – |
 | DOC-0020 | Zx Spectrum: De 1982 a Mais Além – Ep. 4 | Multimédia | 004 | OK | OK | – |
+
+Discrepâncias encontradas: nenhuma entre o `catalogo.xml`, o `catalogo.json` e o portal.
 
 ## 6. Limitações conhecidas
 

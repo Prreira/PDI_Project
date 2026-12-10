@@ -8,28 +8,29 @@ data;aluno_numero;tarefa;atividade;horas
 2026-11-16;2024103637;T1;Estruturação do inquérito e organização dos dados obtidos;2,0
 2026-11-16;2024103850;T1;Estruturação do inquérito e organização dos dados obtidos;2,0
 2026-11-16;2024104849;T1;Estruturação do inquérito e organização dos dados obtidos;2,0
-2026-11-16;2024104849;T4;Construção da árvore de Huffman e entropia;3,0
-2026-11-16;2024104849;T3;Ajuste dos mapas;1,0
-2026-11-16;2024104849;T6;Desenvolvimento do catálogo JSON e da equivalência;1,0
 2026-11-23;2024103637;T2;Resolução do tópico;2,0
 2026-11-23;2024103850;T1;Construção e conclusão dos documentos da T1;2,0
 2026-11-23;2024104849;T3;Construção dos mapas mental e concetual;2,0
+2026-11-24;2024104849;T4;Construção da árvore de Huffman e entropia;3,0
 2026-11-24;2024103637;T2;Construção dos pseudocódigos;2,0
+2026-11-24;2024103850;T9;Estrutura do README;3,0
 2026-11-25;2024103637;T5;Construção do catálogo em XML e XSD;5,0
-2026-11-25;2024103637;T2;Construção do regras.xml e do regras.json;2,0
+2026-11-30;2024104849;T3;Ajuste dos mapas;1,0
+2026-11-30;2024103637;T2;Construção do regras.xml e do regras.json;2,0
 2026-11-30;2024103850;T7;Início da estrutura do HTML;2,0
 2026-12-04;2024103850;Parte Teórica;Correção e conclusão das perguntas teóricas;5,0
-2026-12-05;2024104849;T6;Realização dos documentos relativos ao JSON;5,0
+2026-12-05;2024104849;T6;Catálogo JSON, JSON Schema, testes e equivalência XML-JSON;6,0
 2026-12-07;2024103850;T7;Revisão do formulário de requisição e validação das páginas;2,0
-2026-12-08;2024103850;T9;Estrutura do README e verificação cruzada entre o XML e o portal;3,0
-2026-12-08;2024104849;T4;Pilha ordenada em cada passo das árvores de Huffman;1,0
-2026-12-08;2024104849;T6;Correções do catálogo JSON, testes de validação e capturas;1,0
+2026-12-08;2024104849;Parte Teórica;Revisão das respostas P05 a P08;2,0
+2026-12-08;2024103637;Parte Teórica;Revisão das respostas P09 a P11;2,0
+2026-12-09;2024104849;T4;Pilha ordenada em cada passo das árvores de Huffman;1,0
+2026-12-09;2024104849;T6;Correções do catálogo JSON, testes de validação e capturas;1,0
 2026-12-09;2024103850;T7;Validação das 7 páginas no Nu Html Checker e capturas;1,0
-2026-12-09;2024103850;T9;Revisão do README, do registo de horas e preparação da entrega;3,0
+2026-12-09;2024103850;T9;Verificação cruzada XML/JSON/portal e revisão do README e do registo de horas;3,0
 2026-12-09;2024103637;T8;Plano de backup (plano_backup.json);3,0
-2026-12-09;2024104849;Parte Teórica;Revisão das respostas P05 a P08;2,0
-2026-12-09;2024103637;Parte Teórica;Revisão das respostas P09 a P11 e exemplo da P10;2,0
-2026-12-09;2024104849;T3;Revisão do mapa concetual (15 proposições);1,0
-2026-12-09;2024103637;T5;validacao.md, comentários no catálogo XML e tipo complexo reutilizado;2,0
+2026-12-09;2024104849;T3;Novas versões do mapa mental e do mapa concetual;1,0
+2026-12-09;2024103637;T5;Primeira versão do validacao.md;1,0
 2026-12-09;2024103637;T8;armazenamento.md (proposta de armazenamento, modelos de dados e esquema relacional);3,0
-2026-12-09;2024103850;T9;Declaração de honra, verificação final e preparação do ZIP;1,0
+2026-12-09;2024103850;T9;Tabela da declaração de honra e verificação final;1,0
+2026-12-10;2024103637;T5;Comentários no catalogo.xml, tipo complexo reutilizado e nova versão do validacao.md;1,0
+2026-12-10;2024103850;T9;Revisão final da T5, T6 e T8 e datas do registo de horas;0,5

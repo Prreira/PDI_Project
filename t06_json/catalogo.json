@@ -41,6 +41,7 @@
           "tipo": "livro",
           "isbn": "978-9728423049",
           "editora": "Cotovia / Bedeteca de Lisboa",
+          "pais_editora": "PT",
           "paginas": 365,
           "edicao": 1
         },
@@ -85,6 +86,7 @@
           "tipo": "livro",
           "isbn": "978-9727227655",
           "editora": "FCA – Editora de Informática",
+          "pais_editora": "PT",
           "paginas": 248
         },
         "relacionados": [
@@ -130,6 +132,7 @@
           "tipo": "livro",
           "isbn": "978-0814742815",
           "editora": "New York University Press",
+          "pais_editora": "US",
           "paginas": 308
         },
         "relacionados": [
@@ -174,6 +177,7 @@
           "tipo": "livro",
           "isbn": "978-0865479944",
           "editora": "Faber and Faber",
+          "pais_editora": "US",
           "paginas": 458
         },
         "relacionados": [
@@ -216,6 +220,7 @@
           "tipo": "livro",
           "isbn": "978-0814769607",
           "editora": "New York University Press",
+          "pais_editora": "US",
           "paginas": 416
         },
         "relacionados": [
@@ -475,6 +480,7 @@
         "detalhe": {
           "tipo": "tese",
           "instituicao": "Universidade do Porto – Faculdade de Letras",
+          "pais_instituicao": "PT",
           "grau": "Mestrado em Tradução e Serviços Linguísticos",
           "orientador": "Belinda Mary Harper Sousa Maia"
         },
@@ -518,6 +524,7 @@
         "detalhe": {
           "tipo": "tese",
           "instituicao": "Politécnico de Coimbra – Escola Superior de Educação",
+          "pais_instituicao": "PT",
           "grau": "Mestrado em Comunicação Social – Novos Média",
           "orientador": "Giovanni Ricardo Ramos"
         },
@@ -561,6 +568,7 @@
         "detalhe": {
           "tipo": "tese",
           "instituicao": "ISCTE – Instituto Universitário de Lisboa",
+          "pais_instituicao": "PT",
           "grau": "Mestrado em Comunicação, Cultura e Tecnologias da Informação",
           "orientador": "Rita Maria Espanha Pires Chaves Torrado da Silva"
         },
@@ -603,6 +611,7 @@
         "detalhe": {
           "tipo": "tese",
           "instituicao": "ISCTE – Instituto Universitário de Lisboa",
+          "pais_instituicao": "PT",
           "grau": "Mestrado em Empreendedorismo e Estudos da Cultura",
           "orientador": "Maria João Vaz"
         },
@@ -645,6 +654,7 @@
         "detalhe": {
           "tipo": "tese",
           "instituicao": "Universidade Católica Portuguesa – Faculdade de Ciências Humanas",
+          "pais_instituicao": "PT",
           "grau": "Mestrado em Estudos Asiáticos",
           "orientador": "António Eduardo Hawthorne Barrento"
         },
@@ -688,7 +698,8 @@
           "tipo": "multimedia",
           "formato": "audio",
           "duracao_min": 41,
-          "plataforma": "RTP Play (RTP Antena 1)"
+          "plataforma": "RTP Play (RTP Antena 1)",
+          "pais_plataforma": "PT"
         },
         "relacionados": [
           "DOC-0010"
@@ -729,7 +740,8 @@
           "tipo": "multimedia",
           "formato": "audio",
           "duracao_min": 49,
-          "plataforma": "RTP Play (RTP Antena 1)"
+          "plataforma": "RTP Play (RTP Antena 1)",
+          "pais_plataforma": "PT"
         },
         "relacionados": [
           "DOC-0001"
@@ -771,7 +783,8 @@
           "tipo": "multimedia",
           "formato": "podcast",
           "duracao_min": 33,
-          "plataforma": "RTP Play (RTP Antena 1)"
+          "plataforma": "RTP Play (RTP Antena 1)",
+          "pais_plataforma": "PT"
         },
         "relacionados": [
           "DOC-0002",
@@ -815,7 +828,8 @@
           "tipo": "multimedia",
           "formato": "podcast",
           "duracao_min": 90,
-          "plataforma": "RTP Play (Originais RTP Play)"
+          "plataforma": "RTP Play (Originais RTP Play)",
+          "pais_plataforma": "PT"
         },
         "relacionados": [
           "DOC-0002",
@@ -858,7 +872,8 @@
           "tipo": "multimedia",
           "formato": "documentario",
           "duracao_min": 25,
-          "plataforma": "RTP Play (RTP2)"
+          "plataforma": "RTP Play (RTP2)",
+          "pais_plataforma": "PT"
         },
         "relacionados": [
           "DOC-0002",

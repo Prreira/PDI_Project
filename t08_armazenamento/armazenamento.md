@@ -2,7 +2,7 @@
 
 ## 1. Pressupostos
 
-O acervo do BiblioPI (subtema Cultura Pop) tem 20 documentos: livros, artigos, teses e alguns recursos multimédia. Os metadados quase não ocupam espaço, porque o `catalogo.xml` tem 29 195 bytes e o `catalogo.json` 30 414. O que pesa mesmo são os documentos, sobretudo os multimédia.
+O acervo do BiblioPI (subtema Cultura Pop) tem 20 documentos: livros, artigos, teses e alguns recursos multimédia. Os metadados quase não ocupam espaço, porque o `catalogo.xml` tem 30 936 bytes e o `catalogo.json` 30 944. O que pesa mesmo são os documentos, sobretudo os multimédia.
 
 Para dimensionar, partimos destes valores:
 

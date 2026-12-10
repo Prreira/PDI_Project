@@ -4,7 +4,8 @@
            xmlns:dc="http://purl.org/dc/elements/1.1/"
            elementFormDefault="qualified">
         
-  <xs:complexType name="TipoTituloDC">
+  <!-- Tipo reutilizado: texto com um atributo opcional de língua (por omissão pt-PT). Serve para dc:title e dc:description -->
+  <xs:complexType name="TipoTextoComLingua">
     <xs:simpleContent>
       <xs:extension base="xs:string">
         <xs:attribute name="lingua" type="xs:string" use="optional" default="pt-PT"/>
@@ -12,10 +13,10 @@
     </xs:simpleContent>
   </xs:complexType>
 
-  <xs:element name="title" type="dc:TipoTituloDC"/>
+  <xs:element name="title" type="dc:TipoTextoComLingua"/>
   <xs:element name="creator" type="xs:string"/>
   <xs:element name="subject" type="xs:string"/>
-  <xs:element name="description" type="xs:string"/>
+  <xs:element name="description" type="dc:TipoTextoComLingua"/>
   <xs:element name="date" type="xs:date"/>
   <xs:element name="language" type="xs:string"/>
 

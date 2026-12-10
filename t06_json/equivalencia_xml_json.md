@@ -10,7 +10,7 @@ O `catalogo.json` foi construído a partir do `catalogo.xml`, seguindo o mapeame
 |---|---|---|---|
 | Elemento simples | `<cdu>741.5</cdu>` | Propriedade string: `"cdu": "741.5"` | Tipo passa a ser escolhido por nós (string, number, integer). `anoPublicacao` e `paginas` passam a `integer`. |
 | Elemento composto | `<livro>…</livro>` | Objeto aninhado: `"detalhe": {…}` | O nome do elemento (`livro`) passa a valor de `tipo`; a ordem dos filhos (`xs:sequence`) deixa de ser garantida. |
-| Atributo | `id="DOC-0001"`, `edicao="1"`, `subtema` | Propriedade normal do objeto | JSON não distingue atributo de elemento; perde-se essa informação. Os `default` do XSD (`edicao`, `versao`) ficam só como anotação `default` no schema, não são aplicados. |
+| Atributo | `id="DOC-0001"`, `edicao="1"`, `subtema`, `pais="PT"` | Propriedade normal do objeto. O `pais` da editora, revista, instituição ou plataforma passa a `pais_editora`, `pais_revista`, `pais_instituicao` ou `pais_plataforma`, dentro do `detalhe` | JSON não distingue atributo de elemento; perde-se essa informação. Os `default` do XSD (`edicao`, `versao`) ficam só como anotação `default` no schema, não são aplicados. |
 | Namespaces | `xmlns`, `dc:`, `adm:` | Não existem; prefixos e URIs desaparecem. Os dados `adm:` ficam agrupados em `administrativo` | Perde-se a origem semântica de cada campo (Dublin Core vs. administrativo). O `targetNamespace` pode registar-se no `$id` do schema. |
 | Elementos repetidos | vários `<dc:creator>`, `<dc:subject>`, `<relacionado>` | Array: `"criadores": [...]` | `maxOccurs="unbounded"` → array; `minOccurs=1` → `minItems: 1`. Os arrays têm de ser homogéneos (só strings). |
 | Conteúdo misto | `<resumo>Percorre a <termo>banda desenhada</termo>…</resumo>` | Objeto `{"texto": "…", "termos": ["banda desenhada", …]}` | Perda: a posição de cada `<termo>` dentro da frase. O texto completo mantém-se, mas os termos passam a lista à parte. |
@@ -26,11 +26,13 @@ O `catalogo.json` foi construído a partir do `catalogo.xml`, seguindo o mapeame
 
 | Ficheiro | Bytes | Diferença face ao XML |
 |---|---|---|
-| `catalogo.xml` | 28608 | – |
-| `catalogo.json` (indentado, 2 espaços) | 29539 | +3.25 % |
-| `catalogo.json` (minificado) | 20376 | -28.78 % |
+| `catalogo.xml` | 30327 | – |
+| `catalogo.json` (indentado, 2 espaços) | 30054 | -0.90 % |
+| `catalogo.json` (minificado) | 20711 | -31.71 % |
 
-Os tamanhos foram medidos com fins de linha LF. Os ficheiros entregues têm fins de linha CRLF, do Windows, que ocupam mais 1 byte por linha: o XML tem 587 linhas e passa a 29195 bytes, e o JSON indentado tem 875 linhas e passa a 30414 bytes. O JSON minificado não tem mudanças de linha, por isso mantém os 20376 bytes.
+Os tamanhos foram medidos com fins de linha LF. Os ficheiros entregues têm fins de linha CRLF, do Windows, que ocupam mais 1 byte por mudança de linha: o XML tem 609 e passa a 30936 bytes, e o JSON indentado tem 890 e passa a 30944 bytes. O JSON minificado não tem mudanças de linha, por isso mantém os 20711 bytes.
+
+O XML inclui 11 comentários explicativos (1565 bytes), que o JSON não pode ter. Sem eles, o XML teria 28762 bytes, e o JSON indentado seria 4,49 % maior.
 
 O JSON indentado mede-se tal como foi entregue. Na versão minificada retiram-se os espaços e as mudanças de linha; o XML também poderia ser minificado, por isso a comparação mais justa é entre os dois ficheiros nas mesmas condições.
 
@@ -38,7 +40,7 @@ O JSON indentado mede-se tal como foi entregue. Na versão minificada retiram-se
 
 ### 3.1 `testes/catalogo_invalido.json` (erros semânticos)
 
-Cópia do catálogo válido com 14 erros introduzidos de propósito, cada um a violar uma regra diferente. O jsonschemavalidator.net mostra 30 mensagens: as 14 abaixo mais 16 que vêm do `oneOf` (ver nota). Mensagens do validador, tal como saem:
+Cópia do catálogo válido com 14 erros introduzidos de propósito, cada um a violar uma regra diferente. Foi feita antes de o catálogo ter o país das entidades, que é opcional, por isso não tem as propriedades `pais_…`. O jsonschemavalidator.net mostra 30 mensagens: as 14 abaixo mais 16 que vêm do `oneOf` (ver nota). Mensagens do validador, tal como saem:
 
 | # | Localização | Regra violada | Mensagem do validador |
 |---|---|---|---|
@@ -71,11 +73,11 @@ O erro é apanhado na linha 11 e não na 10, porque é aí que o parser encontra
 
 ## 4. Análise comparativa XML vs JSON
 
-Os números vêm da secção 2 (XML com 28608 bytes; JSON indentado com 29539 bytes; JSON minificado com 20376 bytes).
+Os números vêm da secção 2 (XML com 30327 bytes; JSON indentado com 30054 bytes; JSON minificado com 20711 bytes).
 
 | # | Critério | XML | JSON |
 |---|---|---|---|
-| 1 | Tamanho / verbosidade | Cada valor é repetido na etiqueta de abertura e na de fecho, e há prefixos de namespace. Fica com 28608 bytes. | Só tem as chaves e os delimitadores. Indentado, mede 29539 bytes (+3,25 %), porque a indentação pesa; minificado, mede 20376 bytes (−28,78 %). |
+| 1 | Tamanho / verbosidade | Cada valor é repetido na etiqueta de abertura e na de fecho, e há prefixos de namespace. Fica com 30327 bytes, dos quais 1565 são comentários. | Só tem as chaves e os delimitadores. Indentado, mede 30054 bytes (−0,90 %), quase o mesmo que o XML, porque a indentação pesa; minificado, mede 20711 bytes (−31,71 %). |
 | 2 | Legibilidade para humanos | Fácil de ler em documentos com texto, mas as etiquetas e os namespaces carregam a leitura. Permite comentários. | Mais curto e direto para dados estruturados. Não tem comentários. |
 | 3 | Validação (XSD vs JSON Schema) | O XSD é muito completo: tipos nomeados, `xs:choice`, conteúdo misto e valores por omissão. É um padrão do W3C, estável há muitos anos. | O JSON Schema (draft 2020-12) cobre `pattern`, `enum`, `oneOf` e `format`, mas os validadores podem não verificar o `format`. Os erros do `oneOf` são menos claros (ver 3.1). |
 | 4 | Integridade referencial | `xs:key` e `xs:keyref` garantem que os `id` são únicos e que cada `relacionado` aponta para um documento que existe. | Não há equivalente. `uniqueItems` só evita repetições dentro de um array, e a existência dos `DOC-xxxx` referidos teria de ser verificada à parte. |
@@ -93,6 +95,6 @@ Não propomos um formato único, mas uma divisão de funções. O XML é a fonte
 |---|---|---|
 | Armazenamento | XML (com `catalogo.xsd`) | O registo de cada documento precisa de garantias que só o XSD dá aqui: unicidade dos `id` e relações válidas entre documentos (`xs:key`/`xs:keyref`), resumos com termos marcados no texto (conteúdo misto) e vocabulários separados por namespace (Dublin Core e administrativo). Tudo isto evita perder informação e erros no catálogo. |
 | Intercâmbio | XML | A troca de metadados com outras bibliotecas e repositórios usa muito o Dublin Core em XML. Mantemos os namespaces e o esquema, e a outra parte pode validar o ficheiro que recebe com o mesmo XSD. |
-| API | JSON (com `catalogo.schema.json`) | As aplicações e o portal lidam melhor com JSON: é mais curto (20376 bytes minificado, contra 28608 do XML), converte-se direto para objetos e é o formato comum das APIs web. O JSON Schema valida o formato dos pedidos e das respostas. |
+| API | JSON (com `catalogo.schema.json`) | As aplicações e o portal lidam melhor com JSON: é mais curto (20711 bytes minificado, contra 30327 do XML), converte-se direto para objetos e é o formato comum das APIs web. O JSON Schema valida o formato dos pedidos e das respostas. |
 
 As perdas da conversão (secção 1) são aceitáveis na API, porque a versão completa e validada continua a ser o XML. Mas a verificação de que cada `DOC-xxxx` referido existe tem de ser feita pelo serviço que gera o JSON, porque o schema não a garante. Esta divisão é coerente com o plano de armazenamento da T8, onde o núcleo é relacional e o catálogo descritivo é exportado em JSON para a pesquisa e a API.

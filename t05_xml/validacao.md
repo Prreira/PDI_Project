@@ -30,7 +30,7 @@ Não foi preciso associar o esquema à mão. Cada ficheiro XML indica onde está
 
 O separador *Problemas* ficou vazio, por isso o ficheiro é válido (captura em `evidencias/t05_valido.png`). Os 20 documentos cumprem o esquema: 5 livros, 5 artigos, 5 teses e 5 recursos multimédia. Como o `catalogo.xsd` tem uma chave (`chaveDocumento`) e uma referência a ela (`refDocumentoRelacionado`), a validação também confirma que os `id` são únicos e que todos os `<relacionado ref="...">` apontam para documentos que existem.
 
-O esquema reutiliza o tipo complexo `TipoEntidade` em quatro elementos de tipos de documento diferentes: `editora` (livros), `revista` (artigos), `instituicao` (teses) e `plataforma` (multimédia). Todos têm o atributo opcional `pais`, com um código de duas letras maiúsculas (por exemplo `PT` ou `US`).
+O esquema reutiliza o tipo complexo `TipoEntidade` em quatro elementos de tipos de documento diferentes: `editora` (livros), `revista` (artigos), `instituicao` (teses) e `plataforma` (multimédia). Todos têm o atributo opcional `pais`, com um código de duas letras maiúsculas (por exemplo `PT` ou `US`). No `dc_subset.xsd`, o tipo complexo `TipoTextoComLingua` é reutilizado no `dc:title` e no `dc:description`: é texto com o atributo opcional `lingua`, que vale `pt-PT` por omissão.
 
 O ficheiro tem comentários explicativos: um no início, a descrever o catálogo e os três namespaces, um antes de cada grupo de documentos por tipo e vários dentro do primeiro documento, a explicar cada parte da sua estrutura.
 
@@ -71,7 +71,7 @@ Os restantes campos do ficheiro estão certos. O `dc:title` sem atributo `lingua
 
 ### 2.3 `testes/nao_bem_formado.xml`
 
-Este ficheiro falha logo na leitura, antes de qualquer esquema. Um erro de sintaxe impede o analisador de continuar, por isso o VS Code só assinala o primeiro problema de cada vez (captura em `evidencias/t05_nao_bem_formado.png`). Olhando para o ficheiro há três:
+Este ficheiro falha logo na leitura, antes de qualquer esquema. Um erro de sintaxe impede o analisador de continuar, por isso o VS Code só assinala o primeiro problema de cada vez (captura em `evidencias/t05_nao_bem_formado_1.png`). Olhando para o ficheiro há três:
 
 | N.º | Linha | Problema | Correção |
 |---|---|---|---|
@@ -79,11 +79,19 @@ Este ficheiro falha logo na leitura, antes de qualquer esquema. Um erro de sinta
 | 2 | 6 | O `<dc:title>` é fechado com `</documento>`. A etiqueta de fecho tem de ter o mesmo nome da de abertura | `</dc:title>` |
 | 3 | 7 | O ficheiro acaba sem fechar o `<documento>` nem o `<catalogo>` | Acrescentar `</documento>` e `</catalogo>` |
 
-Para mostrar que os três problemas existem, e não só o primeiro, fez-se a correção por etapas numa cópia do ficheiro (o original em `testes/` ficou como estava):
+Para mostrar que os três problemas existem, e não só o primeiro, fez-se a correção por etapas numa cópia do ficheiro (o original em `testes/` ficou como estava). Só a primeira etapa tem captura, porque é a que corresponde ao ficheiro entregue:
 
-1. **Cópia original.** O VS Code assinala o erro 1, os atributos sem aspas na linha 4 (`evidencias/t05_nao_bem_formado.png`).
-2. **Depois de corrigir o erro 1.** O analisador avança e passa a queixar-se da etiqueta de fecho errada na linha 6, o erro 2 (`evidencias/t05_nao_bem_formado_erro2.png`).
-3. **Depois de corrigir também o erro 2.** O analisador chega ao fim do ficheiro e queixa-se de que os dados terminam sem fechar os elementos, o erro 3 (`evidencias/t05_nao_bem_formado_erro3.png`).
+1. **Cópia original.** O VS Code assinala o erro 1, os atributos sem aspas na linha 4 (`evidencias/t05_nao_bem_formado_1.png`).
+2. **Depois de corrigir o erro 1.** O analisador avança e passa a queixar-se da etiqueta de fecho errada na linha 6, o erro 2.
+3. **Depois de corrigir também o erro 2.** O analisador chega ao fim do ficheiro e queixa-se de que os dados terminam sem fechar os elementos, o erro 3.
+
+As mensagens do VS Code em cada etapa são estas:
+
+```text
+linha 4: Open quote is expected for attribute "subtema" associated with an element type "catalogo".
+linha 6: The element type "dc:title" must be terminated by the matching end-tag "</dc:title>".
+linha 7: XML document structures must start and end within the same entity.
+```
 
 ## 3. Conclusão
 

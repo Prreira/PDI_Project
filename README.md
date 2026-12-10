@@ -89,7 +89,7 @@ Todos os ficheiros de texto estão em UTF-8. As capturas das validações estão
 | `t04_compressao/arvore_comum.xml` | VS Code com a extensão XML | Confirmar a bem-formação. | – |
 | `t04_compressao/arvore_grupo.json` | jsonschemavalidator.net | Colar o JSON à direita, com o esquema `{}` à esquerda, e confirmar que não há erros de sintaxe. | – |
 | `t05_xml/catalogo.xml` | VS Code com a extensão XML (Red Hat) | Abrir a pasta `t05_xml/` inteira, para que o `catalogo.xsd` encontre o `dc_subset.xsd` e o `adm.xsd` importados. Confirmar 0 erros no separador Problemas. | `t05_valido.png` |
-| `t05_xml/testes/nao_bem_formado.xml` | VS Code com a extensão XML | Registar a mensagem de cada um dos 3 erros, corrigindo um de cada vez numa cópia de trabalho (ver abaixo). | `t05_nao_bem_formado_1.png` (1.º erro) |
+| `t05_xml/testes/nao_bem_formado.xml` | VS Code com a extensão XML | Registar a mensagem de cada um dos 3 erros, corrigindo um de cada vez numa cópia de trabalho (ver abaixo). | `t05_nao_bem_formado_1.png` (1.º erro; as mensagens dos 3 erros estão no `validacao.md`) |
 | `t05_xml/testes/catalogo_invalido.xml` | VS Code com a extensão XML | Registar as mensagens dos 6 ou mais erros de validade, cada um contra uma regra diferente do XSD. | `t05_invalido.png` |
 | `t06_json/catalogo.json` | jsonschemavalidator.net (draft 2020-12) | Colar o `catalogo.schema.json` à esquerda e o `catalogo.json` à direita; confirmar «No errors found». | `t06_valido.png` |
 | `t06_json/testes/catalogo_invalido.json` | jsonschemavalidator.net | Mesmo esquema; registar os 6 ou mais erros. | `t06_invalido_1.png` e `t06_invalido_2.png` (a lista de erros, em duas partes) |

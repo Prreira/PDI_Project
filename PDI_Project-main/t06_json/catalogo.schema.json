@@ -1,0 +1,397 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://ispgaya.pt/pi/bibliopi/catalogo.schema.json",
+  "title": "Catálogo BiblioPI",
+  "description": "Equivalente em JSON Schema (draft 2020-12) do catalogo.xsd do BiblioPI.",
+  "$defs": {
+    "IdDocumento": {
+      "type": "string",
+      "pattern": "^DOC-\\d{4}$",
+      "description": "Identificador do documento (TipoIdDocumento do XSD)."
+    },
+    "ISBN13": {
+      "type": "string",
+      "pattern": "^978-\\d{10}$"
+    },
+    "DOI": {
+      "type": "string",
+      "pattern": "^10\\.\\d{4,9}/[A-Za-z0-9._-]+$"
+    },
+    "CDU": {
+      "type": "string",
+      "pattern": "^\\d{3}(\\.\\d{1,3})?$"
+    },
+    "CodigoPais": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "Código do país da entidade (duas letras maiúsculas). Equivale ao atributo opcional pais do TipoEntidade do XSD."
+    },
+    "PalavraChave": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 50
+    },
+    "Idioma": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$",
+      "description": "Código de língua, p. ex. pt-PT ou en."
+    },
+    "Hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "DetalheLivro": {
+      "type": "object",
+      "properties": {
+        "tipo": {
+          "const": "livro"
+        },
+        "isbn": {
+          "$ref": "#/$defs/ISBN13"
+        },
+        "editora": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pais_editora": {
+          "$ref": "#/$defs/CodigoPais"
+        },
+        "paginas": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "edicao": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        }
+      },
+      "required": [
+        "tipo",
+        "isbn",
+        "editora",
+        "paginas"
+      ],
+      "additionalProperties": false
+    },
+    "DetalheArtigo": {
+      "type": "object",
+      "properties": {
+        "tipo": {
+          "const": "artigo"
+        },
+        "doi": {
+          "$ref": "#/$defs/DOI"
+        },
+        "revista": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pais_revista": {
+          "$ref": "#/$defs/CodigoPais"
+        },
+        "volume": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "tipo",
+        "doi",
+        "revista",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "DetalheTese": {
+      "type": "object",
+      "properties": {
+        "tipo": {
+          "const": "tese"
+        },
+        "instituicao": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pais_instituicao": {
+          "$ref": "#/$defs/CodigoPais"
+        },
+        "grau": {
+          "type": "string",
+          "minLength": 1
+        },
+        "orientador": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "tipo",
+        "instituicao",
+        "grau",
+        "orientador"
+      ],
+      "additionalProperties": false
+    },
+    "DetalheMultimedia": {
+      "type": "object",
+      "properties": {
+        "tipo": {
+          "const": "multimedia"
+        },
+        "formato": {
+          "enum": [
+            "video",
+            "audio",
+            "podcast",
+            "documentario"
+          ]
+        },
+        "duracao_min": {
+          "type": "number",
+          "minimum": 0.5
+        },
+        "plataforma": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pais_plataforma": {
+          "$ref": "#/$defs/CodigoPais"
+        }
+      },
+      "required": [
+        "tipo",
+        "formato",
+        "duracao_min",
+        "plataforma"
+      ],
+      "additionalProperties": false
+    },
+    "Documento": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/IdDocumento"
+        },
+        "titulo": {
+          "type": "object",
+          "properties": {
+            "texto": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lingua": {
+              "$ref": "#/$defs/Idioma"
+            }
+          },
+          "required": [
+            "texto",
+            "lingua"
+          ],
+          "additionalProperties": false
+        },
+        "criadores": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "assuntos": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "descricao": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "string",
+          "format": "date"
+        },
+        "idioma": {
+          "$ref": "#/$defs/Idioma"
+        },
+        "cdu": {
+          "$ref": "#/$defs/CDU"
+        },
+        "ano_publicacao": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2026
+        },
+        "resumo": {
+          "type": "object",
+          "properties": {
+            "texto": {
+              "type": "string",
+              "minLength": 1
+            },
+            "termos": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PalavraChave"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "texto",
+            "termos"
+          ],
+          "additionalProperties": false
+        },
+        "detalhe": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/DetalheLivro"
+            },
+            {
+              "$ref": "#/$defs/DetalheArtigo"
+            },
+            {
+              "$ref": "#/$defs/DetalheTese"
+            },
+            {
+              "$ref": "#/$defs/DetalheMultimedia"
+            }
+          ],
+          "description": "Equivalente ao xs:choice do XSD."
+        },
+        "relacionados": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IdDocumento"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "administrativo": {
+          "type": "object",
+          "properties": {
+            "data_registo": {
+              "type": "string",
+              "format": "date"
+            },
+            "estado": {
+              "enum": [
+                "disponivel",
+                "emprestado",
+                "reservado",
+                "arquivo"
+              ]
+            },
+            "hash_ficheiro": {
+              "$ref": "#/$defs/Hash"
+            },
+            "custo_aquisicao": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "data_registo",
+            "estado",
+            "hash_ficheiro",
+            "custo_aquisicao"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "titulo",
+        "criadores",
+        "assuntos",
+        "descricao",
+        "data",
+        "idioma",
+        "cdu",
+        "ano_publicacao",
+        "resumo",
+        "detalhe",
+        "administrativo"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$"
+        },
+        "gerado_em": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "origem": {
+          "type": "string",
+          "format": "uri"
+        },
+        "confidencialidade": {
+          "enum": [
+            "publica",
+            "interna",
+            "restrita"
+          ]
+        },
+        "contacto": {
+          "type": "string",
+          "format": "email"
+        }
+      },
+      "required": [
+        "schema_version",
+        "gerado_em",
+        "origem",
+        "confidencialidade"
+      ],
+      "additionalProperties": false
+    },
+    "catalogo": {
+      "type": "object",
+      "properties": {
+        "repositorio": {
+          "const": "BiblioPI"
+        },
+        "subtema": {
+          "type": "string",
+          "minLength": 1
+        },
+        "versao": {
+          "type": "string",
+          "default": "1.0"
+        },
+        "documentos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Documento"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "repositorio",
+        "subtema",
+        "documentos"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "meta",
+    "catalogo"
+  ],
+  "additionalProperties": false
+}

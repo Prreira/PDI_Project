@@ -1,0 +1,891 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "gerado_em": "2026-11-30T18:40:00Z",
+    "origem": "http://ispgaya.pt/pi/bibliopi/catalogo.xml",
+    "confidencialidade": "interna",
+    "contacto": "bibliopi@ispgaya.pt"
+  },
+  "catalogo": {
+    "repositorio": "BiblioPI",
+    "subtema": "Cultura Pop",
+    "versao": "1.0",
+    "documentos": [
+      {
+        "id": "DOC-0001",
+        "titulo": {
+          "texto": "Os Comics em Portugal: Uma História da Banda Desenhada",
+          "lingua": "pt-PT"
+        },
+        "criadores": [
+          "António Dias de Deus"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Banda Desenhada"
+        ],
+        "descricao": "Livro. Lisboa: Cotovia / Bedeteca de Lisboa, dezembro de 1997, 365 p. Revisão e atualização de Leonardo De Sá. ISBN original (10 dígitos): 972-8423-04-7.",
+        "data": "1997-12-01",
+        "idioma": "pt-PT",
+        "cdu": "741.5",
+        "ano_publicacao": 1997,
+        "resumo": {
+          "texto": "Percorre a história da banda desenhada publicada em Portugal, desde as primeiras histórias em jornais e revistas até às edições do final do século XX, dando destaque aos autores portugueses e às revistas de BD.",
+          "termos": [
+            "banda desenhada",
+            "autores portugueses",
+            "revistas de BD"
+          ]
+        },
+        "detalhe": {
+          "tipo": "livro",
+          "isbn": "978-9728423049",
+          "editora": "Cotovia / Bedeteca de Lisboa",
+          "pais_editora": "PT",
+          "paginas": 365,
+          "edicao": 1
+        },
+        "relacionados": [
+          "DOC-0011",
+          "DOC-0015",
+          "DOC-0017"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-10",
+          "estado": "disponivel",
+          "hash_ficheiro": "4f8a9c12e7b304d15a2f6e89c01b3d47f9e2a5c8136d4b70e8f1a2c3d4e5b691",
+          "custo_aquisicao": 22.5
+        }
+      },
+      {
+        "id": "DOC-0002",
+        "titulo": {
+          "texto": "Videojogos em Portugal: História, Tecnologia e Arte",
+          "lingua": "pt-PT"
+        },
+        "criadores": [
+          "Nelson Zagalo"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Videojogos"
+        ],
+        "descricao": "Livro. Lisboa: FCA – Editora de Informática, 2013, 248 p.",
+        "data": "2013-01-01",
+        "idioma": "pt-PT",
+        "cdu": "794",
+        "ano_publicacao": 2013,
+        "resumo": {
+          "texto": "Traça a história dos videojogos criados em Portugal, desde os primeiros jogos para microcomputadores até à produção mais recente, cruzando a evolução da tecnologia com a dimensão artística dos jogos.",
+          "termos": [
+            "videojogos",
+            "tecnologia"
+          ]
+        },
+        "detalhe": {
+          "tipo": "livro",
+          "isbn": "978-9727227655",
+          "editora": "FCA – Editora de Informática",
+          "pais_editora": "PT",
+          "paginas": 248
+        },
+        "relacionados": [
+          "DOC-0012",
+          "DOC-0018",
+          "DOC-0020"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-10",
+          "estado": "emprestado",
+          "hash_ficheiro": "9c3e7a15b4d28f601e9a4c7b2d5f8036a1c4e7b902d5f8a3c6e1b4d7a0c3f582",
+          "custo_aquisicao": 24.95
+        }
+      },
+      {
+        "id": "DOC-0003",
+        "titulo": {
+          "texto": "Convergence Culture: Where Old and New Media Collide",
+          "lingua": "en"
+        },
+        "criadores": [
+          "Henry Jenkins"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Media",
+          "Fãs"
+        ],
+        "descricao": "Livro. Nova Iorque: New York University Press, agosto de 2006, 308 p.",
+        "data": "2006-08-01",
+        "idioma": "en",
+        "cdu": "316.77",
+        "ano_publicacao": 2006,
+        "resumo": {
+          "texto": "Defende que a convergência dos media é sobretudo uma mudança cultural, em que os públicos participam ativamente na circulação dos conteúdos; introduz os conceitos de cultura participativa, inteligência coletiva e narrativa transmédia.",
+          "termos": [
+            "convergência dos media",
+            "cultura participativa",
+            "narrativa transmédia"
+          ]
+        },
+        "detalhe": {
+          "tipo": "livro",
+          "isbn": "978-0814742815",
+          "editora": "New York University Press",
+          "pais_editora": "US",
+          "paginas": 308
+        },
+        "relacionados": [
+          "DOC-0006",
+          "DOC-0008"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-11",
+          "estado": "disponivel",
+          "hash_ficheiro": "2b7d4f91a6c38e50d2f4a8b1c9e30754f1a6c8d2e5b90374a2c5e8f1b4d70963",
+          "custo_aquisicao": 19.9
+        }
+      },
+      {
+        "id": "DOC-0004",
+        "titulo": {
+          "texto": "Retromania: Pop Culture's Addiction to Its Own Past",
+          "lingua": "en"
+        },
+        "criadores": [
+          "Simon Reynolds"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Música Pop",
+          "Nostalgia"
+        ],
+        "descricao": "Livro. Nova Iorque: Faber and Faber, julho de 2011, 458 p.",
+        "data": "2011-07-26",
+        "idioma": "en",
+        "cdu": "316.7",
+        "ano_publicacao": 2011,
+        "resumo": {
+          "texto": "Analisa a obsessão da cultura pop contemporânea pelo seu próprio passado — reedições, reuniões de bandas, remakes e revivalismos — e discute o que a nostalgia significa para a criatividade na música pop.",
+          "termos": [
+            "cultura pop",
+            "nostalgia",
+            "música pop"
+          ]
+        },
+        "detalhe": {
+          "tipo": "livro",
+          "isbn": "978-0865479944",
+          "editora": "Faber and Faber",
+          "pais_editora": "US",
+          "paginas": 458
+        },
+        "relacionados": [
+          "DOC-0020"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-11",
+          "estado": "disponivel",
+          "hash_ficheiro": "7e1a5c93d4b82f60a3c7e1b5d9f20486c1e4a7b0d3f68925a8c1e4f7b0d32694",
+          "custo_aquisicao": 16.5
+        }
+      },
+      {
+        "id": "DOC-0005",
+        "titulo": {
+          "texto": "Complex TV: The Poetics of Contemporary Television Storytelling",
+          "lingua": "en"
+        },
+        "criadores": [
+          "Jason Mittell"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Televisão",
+          "Séries"
+        ],
+        "descricao": "Livro. Nova Iorque: New York University Press, abril de 2015, 416 p.",
+        "data": "2015-04-10",
+        "idioma": "en",
+        "cdu": "654.197",
+        "ano_publicacao": 2015,
+        "resumo": {
+          "texto": "Estuda a complexidade narrativa das séries de televisão norte-americanas desde os anos 90, explicando como as séries constroem personagens, enredos e arcos longos e como os espectadores os acompanham.",
+          "termos": [
+            "complexidade narrativa",
+            "séries de televisão"
+          ]
+        },
+        "detalhe": {
+          "tipo": "livro",
+          "isbn": "978-0814769607",
+          "editora": "New York University Press",
+          "pais_editora": "US",
+          "paginas": 416
+        },
+        "relacionados": [
+          "DOC-0009",
+          "DOC-0010"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-12",
+          "estado": "reservado",
+          "hash_ficheiro": "5a9c3e71b2d68f40e1a5c9b3d7f02468a2c4e6b8d0f13579c2e4a6b8d0f24685",
+          "custo_aquisicao": 18.9
+        }
+      },
+      {
+        "id": "DOC-0006",
+        "titulo": {
+          "texto": "Memes in a Digital World: Reconciling with a Conceptual Troublemaker",
+          "lingua": "en"
+        },
+        "criadores": [
+          "Limor Shifman"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Memes",
+          "Cultura Digital"
+        ],
+        "descricao": "Artigo científico. Journal of Computer-Mediated Communication, vol. 18, n.º 3, pp. 362–377, abril de 2013.",
+        "data": "2013-04-01",
+        "idioma": "en",
+        "cdu": "316.77",
+        "ano_publicacao": 2013,
+        "resumo": {
+          "texto": "Revê o conceito de meme no contexto da cultura digital e propõe analisar os memes da Internet a partir do conteúdo, da forma e da postura, aplicando a proposta ao meme em vídeo «Leave Britney Alone».",
+          "termos": [
+            "cultura digital",
+            "memes da Internet"
+          ]
+        },
+        "detalhe": {
+          "tipo": "artigo",
+          "doi": "10.1111/jcc4.12013",
+          "revista": "Journal of Computer-Mediated Communication",
+          "volume": 18
+        },
+        "relacionados": [
+          "DOC-0003"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-12",
+          "estado": "disponivel",
+          "hash_ficheiro": "8d2f6a04c1e95b73a4c8e2f6b0d37195e2a4c6d8f0b13579a2c4e6f8b0d25796",
+          "custo_aquisicao": 0.0
+        }
+      },
+      {
+        "id": "DOC-0007",
+        "titulo": {
+          "texto": "\"Cosplay\": Imaginative Self and Performing Identity",
+          "lingua": "en"
+        },
+        "criadores": [
+          "Osmud Rahman",
+          "Wing-sun Liu",
+          "Brittany Hei-man Cheung"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Cosplay",
+          "Identidade"
+        ],
+        "descricao": "Artigo científico. Fashion Theory: The Journal of Dress, Body & Culture, vol. 16, n.º 3, pp. 317–341, setembro de 2012.",
+        "data": "2012-09-01",
+        "idioma": "en",
+        "cdu": "316.7",
+        "ano_publicacao": 2012,
+        "resumo": {
+          "texto": "Estudo da subcultura do cosplay em Hong Kong, que mostra como os participantes usam o traje e a interpretação de personagens para explorar a identidade, a autenticidade e a ligação afetiva às obras.",
+          "termos": [
+            "cosplay",
+            "identidade"
+          ]
+        },
+        "detalhe": {
+          "tipo": "artigo",
+          "doi": "10.2752/175174112X13340749707204",
+          "revista": "Fashion Theory: The Journal of Dress, Body & Culture",
+          "volume": 16
+        },
+        "relacionados": [
+          "DOC-0013"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-12",
+          "estado": "disponivel",
+          "hash_ficheiro": "1f4b8d26a9c35e70b1d5f9a3c7e20468d1f3a5c7e9b24680f1a3c5d7e9b26807",
+          "custo_aquisicao": 0.0
+        }
+      },
+      {
+        "id": "DOC-0008",
+        "titulo": {
+          "texto": "The social mediascape of transnational Korean pop culture: Hallyu 2.0 as spreadable media practice",
+          "lingua": "en"
+        },
+        "criadores": [
+          "Dal Yong Jin",
+          "Kyong Yoon"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "K-Pop",
+          "Redes Sociais"
+        ],
+        "descricao": "Artigo científico. New Media & Society, vol. 18, n.º 7, pp. 1277–1292. Publicado online a 16/10/2014; incluído no número de agosto de 2016.",
+        "data": "2014-10-16",
+        "idioma": "en",
+        "cdu": "316.77",
+        "ano_publicacao": 2016,
+        "resumo": {
+          "texto": "Analisa a Hallyu 2.0, a nova fase da cultura pop sul-coreana, e o papel das redes sociais na forma como os fãs partilham e fazem circular o K-pop fora da Coreia do Sul.",
+          "termos": [
+            "Hallyu 2.0",
+            "redes sociais",
+            "K-pop"
+          ]
+        },
+        "detalhe": {
+          "tipo": "artigo",
+          "doi": "10.1177/1461444814554895",
+          "revista": "New Media & Society",
+          "volume": 18
+        },
+        "relacionados": [
+          "DOC-0003",
+          "DOC-0014"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-13",
+          "estado": "disponivel",
+          "hash_ficheiro": "6c0e4a82d5f91b37e6a0c4d8f2b59137c6e8a0b2d4f68135e7a9c1d3f5b78918",
+          "custo_aquisicao": 12.0
+        }
+      },
+      {
+        "id": "DOC-0009",
+        "titulo": {
+          "texto": "Binge-watching: Video-on-demand, quality TV and mainstreaming fandom",
+          "lingua": "en"
+        },
+        "criadores": [
+          "Mareike Jenner"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Streaming",
+          "Televisão"
+        ],
+        "descricao": "Artigo científico. International Journal of Cultural Studies, vol. 20, n.º 3, pp. 304–320. Publicado online a 18/09/2015; incluído no volume de 2017.",
+        "data": "2015-09-18",
+        "idioma": "en",
+        "cdu": "654.197",
+        "ano_publicacao": 2017,
+        "resumo": {
+          "texto": "Explora o binge-watching como forma de ver televisão associada aos fãs, às séries de qualidade e aos serviços de video-on-demand, que o transformaram numa prática comum.",
+          "termos": [
+            "binge-watching",
+            "video-on-demand"
+          ]
+        },
+        "detalhe": {
+          "tipo": "artigo",
+          "doi": "10.1177/1367877915606485",
+          "revista": "International Journal of Cultural Studies",
+          "volume": 20
+        },
+        "relacionados": [
+          "DOC-0005",
+          "DOC-0010"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-13",
+          "estado": "disponivel",
+          "hash_ficheiro": "3a7c1e59b4d82f60c3e7a1b5d9f48260a3c5e7f9b1d36802c4e6a8b0d2f47929",
+          "custo_aquisicao": 0.0
+        }
+      },
+      {
+        "id": "DOC-0010",
+        "titulo": {
+          "texto": "Homo Streamius Lusitanus: uma breve análise sobre o recente comportamento do espectador Português em serviços de Streaming e Video-on-Demand",
+          "lingua": "pt-PT"
+        },
+        "criadores": [
+          "António S. Sanganha"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Streaming",
+          "Cinema"
+        ],
+        "descricao": "Artigo científico. Revista de Comunicação e Linguagens, n.º 55 («Novos media habituais»), pp. 99–117, publicado a 20/12/2021.",
+        "data": "2021-12-20",
+        "idioma": "pt-PT",
+        "cdu": "791.43",
+        "ano_publicacao": 2021,
+        "resumo": {
+          "texto": "Analisa o comportamento recente do espectador português que vê filmes e séries em serviços de streaming e video-on-demand, no contexto da pandemia e da relação com as salas de cinema.",
+          "termos": [
+            "streaming",
+            "video-on-demand"
+          ]
+        },
+        "detalhe": {
+          "tipo": "artigo",
+          "doi": "10.34619/npv9-ernh",
+          "revista": "Revista de Comunicação e Linguagens",
+          "volume": 55
+        },
+        "relacionados": [
+          "DOC-0009",
+          "DOC-0016"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-14",
+          "estado": "disponivel",
+          "hash_ficheiro": "0e4a8c26f1b59d73e0a4c8f2b6d91573f0a2c4e6b8d13579e0a2c4d6f8b14630",
+          "custo_aquisicao": 0.0
+        }
+      },
+      {
+        "id": "DOC-0011",
+        "titulo": {
+          "texto": "A Tradução de Banda Desenhada em Portugal",
+          "lingua": "pt-PT"
+        },
+        "criadores": [
+          "Ana Patrícia Ferreira de Azeredo"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Banda Desenhada",
+          "Tradução"
+        ],
+        "descricao": "Dissertação de mestrado. Faculdade de Letras da Universidade do Porto, 2013. Repositório Aberto da U.Porto.",
+        "data": "2013-01-01",
+        "idioma": "pt-PT",
+        "cdu": "741.5",
+        "ano_publicacao": 2013,
+        "resumo": {
+          "texto": "Estuda a tradução de banda desenhada e a forma como é encarada em Portugal, combinando revisão bibliográfica, entrevistas a quem participa na edição de BD estrangeira e um questionário a leitores de BD.",
+          "termos": [
+            "tradução de banda desenhada",
+            "leitores de BD"
+          ]
+        },
+        "detalhe": {
+          "tipo": "tese",
+          "instituicao": "Universidade do Porto – Faculdade de Letras",
+          "pais_instituicao": "PT",
+          "grau": "Mestrado em Tradução e Serviços Linguísticos",
+          "orientador": "Belinda Mary Harper Sousa Maia"
+        },
+        "relacionados": [
+          "DOC-0001",
+          "DOC-0015"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-14",
+          "estado": "arquivo",
+          "hash_ficheiro": "b5d9f3a7c1e48260d5f9a3c7e1b48260f5a7c9e1b3d57902a4c6e8b0d2f46841",
+          "custo_aquisicao": 0.0
+        }
+      },
+      {
+        "id": "DOC-0012",
+        "titulo": {
+          "texto": "Da Estigmatização à Aceitação: A Construção Mediática dos Videojogos em Portugal",
+          "lingua": "pt-PT"
+        },
+        "criadores": [
+          "David Fernando Nunes Ferreira"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Videojogos",
+          "Media"
+        ],
+        "descricao": "Dissertação de mestrado. Escola Superior de Educação do Politécnico de Coimbra, outubro de 2025.",
+        "data": "2025-10-01",
+        "idioma": "pt-PT",
+        "cdu": "794",
+        "ano_publicacao": 2025,
+        "resumo": {
+          "texto": "Estuda a forma como os media portugueses construíram a imagem dos videojogos, de uma visão estigmatizada para uma maior aceitação social.",
+          "termos": [
+            "media portugueses",
+            "videojogos"
+          ]
+        },
+        "detalhe": {
+          "tipo": "tese",
+          "instituicao": "Politécnico de Coimbra – Escola Superior de Educação",
+          "pais_instituicao": "PT",
+          "grau": "Mestrado em Comunicação Social – Novos Média",
+          "orientador": "Giovanni Ricardo Ramos"
+        },
+        "relacionados": [
+          "DOC-0002",
+          "DOC-0019"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-14",
+          "estado": "disponivel",
+          "hash_ficheiro": "e2a6c0f4b8d15937a2c6e0f4b8d35917c2e4a6b8d0f24680a2c4e6f8b0d25752",
+          "custo_aquisicao": 0.0
+        }
+      },
+      {
+        "id": "DOC-0013",
+        "titulo": {
+          "texto": "Subculturas Juvenis e Novos Media: A participação dos jovens nas comunidades de cosplay em Portugal",
+          "lingua": "pt-PT"
+        },
+        "criadores": [
+          "Miguel Afonso Fernandes Bouzada e Pinto"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Cosplay",
+          "Juventude"
+        ],
+        "descricao": "Dissertação de mestrado. ISCTE – Instituto Universitário de Lisboa, setembro de 2013.",
+        "data": "2013-09-01",
+        "idioma": "pt-PT",
+        "cdu": "316.7",
+        "ano_publicacao": 2013,
+        "resumo": {
+          "texto": "Explora as comunidades de cosplay em Portugal, o significado que têm para os jovens que nelas participam e o papel dos novos media nessa participação.",
+          "termos": [
+            "cosplay",
+            "novos media"
+          ]
+        },
+        "detalhe": {
+          "tipo": "tese",
+          "instituicao": "ISCTE – Instituto Universitário de Lisboa",
+          "pais_instituicao": "PT",
+          "grau": "Mestrado em Comunicação, Cultura e Tecnologias da Informação",
+          "orientador": "Rita Maria Espanha Pires Chaves Torrado da Silva"
+        },
+        "relacionados": [
+          "DOC-0007"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-15",
+          "estado": "disponivel",
+          "hash_ficheiro": "d8f2a6c0e4b91573f8a2c6e0b4d91573a8c0e2f4b6d80246c8e0a2b4d6f81363",
+          "custo_aquisicao": 0.0
+        }
+      },
+      {
+        "id": "DOC-0014",
+        "titulo": {
+          "texto": "Cultura Sul-Coreana em Portugal: O Efeito da \"Korean Wave\"",
+          "lingua": "pt-PT"
+        },
+        "criadores": [
+          "Maria Inês Madureira Loureiro"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "K-Pop",
+          "Cultura Coreana"
+        ],
+        "descricao": "Dissertação de mestrado. ISCTE – Instituto Universitário de Lisboa, setembro de 2018. Coorientação de Tiago Lapa.",
+        "data": "2018-09-01",
+        "idioma": "pt-PT",
+        "cdu": "316.7",
+        "ano_publicacao": 2018,
+        "resumo": {
+          "texto": "Investiga o impacto da Korean Wave na divulgação da cultura coreana em Portugal, com base em entrevistas e inquéritos.",
+          "termos": [
+            "Korean Wave",
+            "cultura coreana"
+          ]
+        },
+        "detalhe": {
+          "tipo": "tese",
+          "instituicao": "ISCTE – Instituto Universitário de Lisboa",
+          "pais_instituicao": "PT",
+          "grau": "Mestrado em Empreendedorismo e Estudos da Cultura",
+          "orientador": "Maria João Vaz"
+        },
+        "relacionados": [
+          "DOC-0008"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-15",
+          "estado": "disponivel",
+          "hash_ficheiro": "a4c8e2f6b0d37195c4e8a2f6b0d57139e4a6c8b0d2f46813a4c6e8f0b2d47974",
+          "custo_aquisicao": 0.0
+        }
+      },
+      {
+        "id": "DOC-0015",
+        "titulo": {
+          "texto": "Banzai: O Manga Português e a Construção da Imagem do Japão",
+          "lingua": "pt-PT"
+        },
+        "criadores": [
+          "Joana Filipa Carlos Morgado"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Manga",
+          "Banda Desenhada"
+        ],
+        "descricao": "Dissertação de mestrado. Universidade Católica Portuguesa – Faculdade de Ciências Humanas, novembro de 2014 (grau atribuído em março de 2015).",
+        "data": "2014-11-01",
+        "idioma": "pt-PT",
+        "cdu": "741.5",
+        "ano_publicacao": 2014,
+        "resumo": {
+          "texto": "Analisa a revista Banzai e o manga português, mostrando como este manga híbrido contribui para a imagem do Japão e para a difusão da cultura popular japonesa em Portugal.",
+          "termos": [
+            "manga português",
+            "imagem do Japão"
+          ]
+        },
+        "detalhe": {
+          "tipo": "tese",
+          "instituicao": "Universidade Católica Portuguesa – Faculdade de Ciências Humanas",
+          "pais_instituicao": "PT",
+          "grau": "Mestrado em Estudos Asiáticos",
+          "orientador": "António Eduardo Hawthorne Barrento"
+        },
+        "relacionados": [
+          "DOC-0001",
+          "DOC-0011"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-15",
+          "estado": "arquivo",
+          "hash_ficheiro": "f1b5d9a3c7e20468b1d5f9a3c7e40286d1f3a5b7c9e12468f1a3c5d7e9b13585",
+          "custo_aquisicao": 0.0
+        }
+      },
+      {
+        "id": "DOC-0016",
+        "titulo": {
+          "texto": "Cinema e Etc. – Ep. 2: conversa com Jorge Leitão Ramos",
+          "lingua": "pt-PT"
+        },
+        "criadores": [
+          "João Lopes"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Cinema"
+        ],
+        "descricao": "Programa de rádio da RTP Antena 1, episódio 2, emitido a 23/05/2022 e disponível na RTP Play.",
+        "data": "2022-05-23",
+        "idioma": "pt-PT",
+        "cdu": "791.43",
+        "ano_publicacao": 2022,
+        "resumo": {
+          "texto": "Conversa sobre cinema entre João Lopes e o crítico de cinema Jorge Leitão Ramos.",
+          "termos": [
+            "cinema",
+            "crítico de cinema"
+          ]
+        },
+        "detalhe": {
+          "tipo": "multimedia",
+          "formato": "audio",
+          "duracao_min": 41,
+          "plataforma": "RTP Play (RTP Antena 1)",
+          "pais_plataforma": "PT"
+        },
+        "relacionados": [
+          "DOC-0010"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-16",
+          "estado": "disponivel",
+          "hash_ficheiro": "c7e1a5b9d3f82460e7a1c5b9d3f62480a7c9e1f3b5d70246c7e9a1b3d5f71396",
+          "custo_aquisicao": 0.0
+        }
+      },
+      {
+        "id": "DOC-0017",
+        "titulo": {
+          "texto": "Pranchas e Balões – Ep. 22: O legado de John Romita Jr. e o documentário de John Barrigana",
+          "lingua": "pt-PT"
+        },
+        "criadores": [
+          "Rui Alves de Sousa"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Banda Desenhada"
+        ],
+        "descricao": "Programa de rádio da RTP Antena 1 sobre banda desenhada, episódio 22, de 29/06/2026, disponível na RTP Play.",
+        "data": "2026-06-29",
+        "idioma": "pt-PT",
+        "cdu": "741.5",
+        "ano_publicacao": 2026,
+        "resumo": {
+          "texto": "Duas conversas sobre banda desenhada: uma gravada na Comic Con Portugal com John Romita Jr. e outra com John Barrigana, realizador de um documentário sobre o cartoonista António.",
+          "termos": [
+            "banda desenhada",
+            "Comic Con Portugal"
+          ]
+        },
+        "detalhe": {
+          "tipo": "multimedia",
+          "formato": "audio",
+          "duracao_min": 49,
+          "plataforma": "RTP Play (RTP Antena 1)",
+          "pais_plataforma": "PT"
+        },
+        "relacionados": [
+          "DOC-0001"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-16",
+          "estado": "disponivel",
+          "hash_ficheiro": "9a3c7e15b8d24f60c9e3a7b1d5f82460e9a1c3d5f7b90246a9c1e3f5b7d92407",
+          "custo_aquisicao": 0.0
+        }
+      },
+      {
+        "id": "DOC-0018",
+        "titulo": {
+          "texto": "A Hora da Pop – Ep. 22: Videojogos na biblioteca!",
+          "lingua": "pt-PT"
+        },
+        "criadores": [
+          "Rui Alves de Sousa"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Videojogos",
+          "Bibliotecas"
+        ],
+        "descricao": "Podcast da RTP Antena 1, episódio 22, de 18/09/2025, disponível na RTP Play.",
+        "data": "2025-09-18",
+        "idioma": "pt-PT",
+        "cdu": "794",
+        "ano_publicacao": 2025,
+        "resumo": {
+          "texto": "Apresenta o Bibliogamers, um evento dedicado aos videojogos que decorre em várias bibliotecas de Lisboa, com Ana Mota e Paulo José da Silva.",
+          "termos": [
+            "videojogos",
+            "bibliotecas de Lisboa"
+          ]
+        },
+        "detalhe": {
+          "tipo": "multimedia",
+          "formato": "podcast",
+          "duracao_min": 33,
+          "plataforma": "RTP Play (RTP Antena 1)",
+          "pais_plataforma": "PT"
+        },
+        "relacionados": [
+          "DOC-0002",
+          "DOC-0019"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-16",
+          "estado": "disponivel",
+          "hash_ficheiro": "4d8f2a60c5e91b73f4a8c2e6b0d59137a4c6e8b0d2f46802c4e6a8f0b2d43518",
+          "custo_aquisicao": 0.0
+        }
+      },
+      {
+        "id": "DOC-0019",
+        "titulo": {
+          "texto": "Rédeas do Jogo #21: Steam Deck 2, Analogue 3D, DLCs em Fighting Games e muito mais!",
+          "lingua": "pt-PT"
+        },
+        "criadores": [
+          "Commander Bonny",
+          "V2",
+          "fish"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Videojogos"
+        ],
+        "descricao": "Talk show semanal da RTP Arena (Originais RTP Play), episódio 21, de 24/10/2024. Convidado: Marco «MFgaming» Fresco.",
+        "data": "2024-10-24",
+        "idioma": "pt-PT",
+        "cdu": "794",
+        "ano_publicacao": 2024,
+        "resumo": {
+          "texto": "Debate sobre a atualidade da indústria dos videojogos, com temas como a Steam Deck 2, a consola Analogue 3D e os conteúdos adicionais nos jogos de luta (DLC).",
+          "termos": [
+            "indústria dos videojogos",
+            "DLC"
+          ]
+        },
+        "detalhe": {
+          "tipo": "multimedia",
+          "formato": "podcast",
+          "duracao_min": 90,
+          "plataforma": "RTP Play (Originais RTP Play)",
+          "pais_plataforma": "PT"
+        },
+        "relacionados": [
+          "DOC-0002",
+          "DOC-0012"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-17",
+          "estado": "disponivel",
+          "hash_ficheiro": "7b1d5f93a6c08e42d7f1a5c9e3b60824f7a9c1d3e5b78024a7c9e1b3d5f74629",
+          "custo_aquisicao": 0.0
+        }
+      },
+      {
+        "id": "DOC-0020",
+        "titulo": {
+          "texto": "Zx Spectrum: De 1982 a Mais Além – Ep. 4",
+          "lingua": "pt-PT"
+        },
+        "criadores": [
+          "Galgo Filmes"
+        ],
+        "assuntos": [
+          "Cultura Pop",
+          "Videojogos",
+          "Nostalgia"
+        ],
+        "descricao": "Série documental da RTP2 em quatro episódios, produzida pela Galgo Filmes; episódio 4, emitido a 21/12/2025 e disponível na RTP Play.",
+        "data": "2025-12-21",
+        "idioma": "pt-PT",
+        "cdu": "004",
+        "ano_publicacao": 2025,
+        "resumo": {
+          "texto": "Último episódio da série sobre o ZX Spectrum: passado em Coimbra, recua às origens do primeiro computador feito em Portugal e ao papel do Spectrum nessa história, acompanhando o fundador do Museu LOAD ZX de Cantanhede.",
+          "termos": [
+            "ZX Spectrum",
+            "Museu LOAD ZX"
+          ]
+        },
+        "detalhe": {
+          "tipo": "multimedia",
+          "formato": "documentario",
+          "duracao_min": 25,
+          "plataforma": "RTP Play (RTP2)",
+          "pais_plataforma": "PT"
+        },
+        "relacionados": [
+          "DOC-0002",
+          "DOC-0004"
+        ],
+        "administrativo": {
+          "data_registo": "2026-11-17",
+          "estado": "emprestado",
+          "hash_ficheiro": "2e6a0c48f3b79d51a2c6e0f4b8d37915c2e4a6b8d0f24681e2a4c6d8f0b25740",
+          "custo_aquisicao": 15.0
+        }
+      }
+    ]
+  }
+}

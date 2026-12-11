@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formulário de requisição do BiblioPI.">
+  <title>BiblioPI – Requisição</title>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">Início</a> |
+      <a href="catalogo.html">Catálogo</a> |
+      <a href="pesquisa.html">Pesquisa</a> |
+      <a href="requisicao.html">Requisição</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Requisição</h1>
+    <form action="/submeter" method="post">
+      <fieldset>
+        <legend>Dados da requisição</legend>
+        <p>
+          <label for="numero">N.º de utilizador</label>
+          <input type="text" id="numero" name="numero" pattern="U[0-9]{6}" title="U seguido de 6 algarismos, ex.: U123456" required>
+        </p>
+        <p>
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required>
+        </p>
+        <p>
+          <label for="perfil">Perfil</label>
+          <select id="perfil" name="perfil" required>
+            <option value="">Escolha</option>
+            <option value="estudante">Estudante</option>
+            <option value="docente">Docente</option>
+            <option value="utilizador_autorizado">Utilizador autorizado a consultar obras raras</option>
+          </select>
+        </p>
+        <p>
+          <label for="data">Data de levantamento</label>
+          <input type="date" id="data" name="data" min="2026-12-01" required>
+        </p>
+        <p>
+          <label for="obs">Observações</label>
+          <textarea id="obs" name="obs" maxlength="500"></textarea>
+        </p>
+        <p>
+          <input type="checkbox" id="rgpd" name="rgpd" required>
+          <label for="rgpd">Aceito o tratamento dos meus dados (RGPD)</label>
+        </p>
+      </fieldset>
+      <button type="submit">Enviar</button>
+    </form>
+  </main>
+  <footer>
+    <address>Grupo 2 – ISPGAYA, Vila Nova de Gaia</address>
+  </footer>
+</body>
+</html>
